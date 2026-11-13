@@ -100,18 +100,24 @@ mod tests {
     }
 
     #[test]
-    fn shipped_updater_config_parses_with_the_empty_pubkey_placeholder() {
+    fn shipped_updater_config_parses_with_updates_disabled() {
         let parsed: tauri_plugin_updater::Config = serde_json::from_value(shipped_updater_config())
             .expect("plugins.updater must deserialize or the app aborts at startup");
 
+        // Deep Island ships with updates disabled: empty pubkey placeholder and no
+        // endpoints, so the app never pulls releases from upstream. The release
+        // overlay (scripts/release/prepare-release-config.mjs) fills both in from
+        // TAURI_UPDATER_PUBKEY / TAURI_UPDATER_ENDPOINTS when publishing.
         assert_eq!(parsed.pubkey, "");
-        assert!(!parsed.endpoints.is_empty());
+        assert!(parsed.endpoints.is_empty());
     }
 
     #[test]
     fn release_overlay_replaces_the_pubkey_placeholder() {
         let mut update_config = shipped_updater_config();
         update_config["pubkey"] = json!("RWQtest-only-release-public-key");
+        update_config["endpoints"] =
+            json!(["https://example.com/deep-island/releases/latest/download/latest.json"]);
 
         let parsed: tauri_plugin_updater::Config = serde_json::from_value(update_config)
             .expect("a release config carrying a real pubkey must deserialize");
