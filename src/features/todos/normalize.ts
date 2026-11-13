@@ -60,6 +60,7 @@ export function parseTodos(stored: string | null): TodoItem[] {
     }
 
     return parsed
+      .map((value) => (value ?? {}) as Partial<TodoItem>)
       .filter((todo) => typeof todo.title === "string" && todo.title.trim())
       .map(normalizeTodo);
   } catch {
@@ -89,6 +90,7 @@ export function parseTodoArchives(stored: string | null): TodoArchive[] {
         date: archive.date ?? getLocalDateString(),
         todos: Array.isArray(archive.todos)
           ? archive.todos
+              .map((value) => (value ?? {}) as Partial<TodoItem>)
               .filter(
                 (todo) => typeof todo.title === "string" && todo.title.trim(),
               )

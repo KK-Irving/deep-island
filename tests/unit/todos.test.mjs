@@ -51,7 +51,7 @@ test("the save signature ignores ids and timestamps", () => {
 });
 
 test("stored todos drop blank titles and fill missing fields", () => {
-  withStorage([[TODOS_STORAGE_KEY, JSON.stringify([{ title: "  保留  ", completed: 1 }, { title: "   " }, { completed: true }])]], () => {
+  withStorage([[TODOS_STORAGE_KEY, JSON.stringify([{ title: "  保留  ", completed: 1 }, null, { title: "   " }, { completed: true }])]], () => {
     const [item, ...rest] = loadTodos();
     assert.equal(rest.length, 0);
     assert.equal(item.title, "保留");
@@ -76,7 +76,7 @@ test("corrupted or missing todo data falls back to empty values", () => {
 
 test("archives are normalized and sorted newest first", () => {
   const archives = [
-    { date: "2026-10-01", todos: [{ title: "a" }, { title: "" }], savedToDisk: 1 },
+    { date: "2026-10-01", todos: [{ title: "a" }, null, { title: "" }], savedToDisk: 1 },
     { date: "", todos: [] },
     { date: "2026-11-01", dailyNote: 5, filePath: "C:\\notes\\2026-11-01.md", savedAt: 9 },
   ];
