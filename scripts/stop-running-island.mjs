@@ -3,8 +3,8 @@
 // silently, and a running debug build locks the exe that cargo has to relink.
 import { execFileSync } from "node:child_process";
 
-// Repository builds are focusd-island.exe; the installed app is named after productName.
-const IMAGE_NAMES = ["focusd-island.exe", "fly-island.exe"];
+// Repository builds are deep-island.exe; the installed app is named after productName.
+const IMAGE_NAMES = ["deep-island.exe", "focusd-island.exe", "fly-island.exe"];
 const EXIT_TIMEOUT_MS = 5_000;
 const POLL_INTERVAL_MS = 100;
 

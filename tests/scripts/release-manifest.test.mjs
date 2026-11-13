@@ -8,7 +8,7 @@ import test from "node:test";
 
 const script = fileURLToPath(new URL("../../scripts/release/make-latest-json.mjs", import.meta.url));
 function fixture({ msiSignature = true } = {}) {
-  const root = mkdtempSync(join(tmpdir(), "focusd-manifest-test-"));
+  const root = mkdtempSync(join(tmpdir(), "deep-manifest-test-"));
   const nsis = join(root, "src-tauri/target/release/bundle/nsis");
   const msi = join(root, "src-tauri/target/release/bundle/msi");
   mkdirSync(nsis, { recursive: true });

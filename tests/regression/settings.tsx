@@ -15,9 +15,9 @@ import { commands, mailCalls, REPLY_MARKER, replyMarkerCalls, translationShortcu
 const query = new URLSearchParams(location.search);
 const automated = query.has("test");
 Object.assign(globalThis, { isTauri: true, IS_REACT_ACT_ENVIRONMENT: automated });
-const original = new Map(Object.entries(localStorage).filter(([key]) => key.startsWith("focusd-island-")));
+const original = new Map(Object.entries(localStorage).filter(([key]) => key.startsWith("deep-island-")));
 const restore = () => {
-  for (const key of Object.keys(localStorage).filter(key => key.startsWith("focusd-island-"))) {
+  for (const key of Object.keys(localStorage).filter(key => key.startsWith("deep-island-"))) {
     if (!original.has(key)) localStorage.removeItem(key);
   }
   for (const [key, value] of original) localStorage.setItem(key, value);
@@ -26,16 +26,16 @@ window.addEventListener("beforeunload", restore);
 
 localStorage.setItem(LOCALE_STORAGE_KEY, query.get("locale") === "en" ? "en" : "zh-CN");
 // The checks below expect a customized look plus a General page choice that a reset must keep.
-if (automated) localStorage.setItem("focusd-island-settings", JSON.stringify({ opacity: 60, carryOverIncompleteTodos: false, autoTuck: true }));
-else localStorage.removeItem("focusd-island-settings");
-localStorage.setItem("focusd-island-save-directory", "");
-localStorage.setItem("focusd-island-qq-notification-access-requested", "true");
+if (automated) localStorage.setItem("deep-island-settings", JSON.stringify({ opacity: 60, carryOverIncompleteTodos: false, autoTuck: true }));
+else localStorage.removeItem("deep-island-settings");
+localStorage.setItem("deep-island-save-directory", "");
+localStorage.setItem("deep-island-qq-notification-access-requested", "true");
 // Other pages in the same run leave their own agent settings behind; start from the defaults.
-localStorage.removeItem("focusd-island-agent-approval");
-localStorage.removeItem("focusd-island-agent-sounds");
-localStorage.removeItem("focusd-island-detached-settings");
+localStorage.removeItem("deep-island-agent-approval");
+localStorage.removeItem("deep-island-agent-sounds");
+localStorage.removeItem("deep-island-detached-settings");
 // The player order as the old Music page saved it.
-localStorage.setItem("focusd-island-music-sources", JSON.stringify([{ id: "Spotify.exe", label: "Spotify" }, { id: "QQMusic", label: "QQ音乐" }]));
+localStorage.setItem("deep-island-music-sources", JSON.stringify([{ id: "Spotify.exe", label: "Spotify" }, { id: "QQMusic", label: "QQ音乐" }]));
 
 
 const root = createRoot(document.getElementById("root")!);
@@ -104,7 +104,7 @@ if (!automated) {
         const first = timers[0];
         const plus = first.parentElement!.querySelector<HTMLButtonElement>("button:last-child")!;
         await act(async () => plus.click());
-        check(first.value === "31" && JSON.parse(localStorage.getItem("focusd-island-settings")!).autoCollapseSeconds === 31, "Plus increments by 1 and saves");
+        check(first.value === "31" && JSON.parse(localStorage.getItem("deep-island-settings")!).autoCollapseSeconds === 31, "Plus increments by 1 and saves");
         await type(first, "9999");
         await act(async () => { first.dispatchEvent(new FocusEvent("focusout", { bubbles: true })); });
         check(first.value === "600" && plus.disabled, `Blur clamps to max and disables Plus (${first.value}, ${plus.disabled}, connected=${first.isConnected})`);
@@ -123,20 +123,20 @@ if (!automated) {
       && settingsCategoryFor("shelf") === "clipboard", "Old names of merged pages open the page they became");
 
 
-    const storedSettings = () => JSON.parse(localStorage.getItem("focusd-island-settings") ?? "{}") as { opacity?: number; carryOverIncompleteTodos?: boolean };
+    const storedSettings = () => JSON.parse(localStorage.getItem("deep-island-settings") ?? "{}") as { opacity?: number; carryOverIncompleteTodos?: boolean };
     check(!document.querySelector(".appearance-reset"), "Reset appearance is not offered outside the appearance page");
     await openPage("appearance");
     // Expanded size: a slider from 0.85x to 1.2x, stored as the scale once the thumb is let go,
     // and the island opens to show it.
     const sizeLabel = [...document.querySelectorAll<HTMLLabelElement>("label")].find((label) => label.textContent === "展开后的大小");
     const sizeSlider = element<HTMLInputElement>(`#${CSS.escape(sizeLabel?.htmlFor ?? "missing")}`);
-    const storedScale = () => (JSON.parse(localStorage.getItem("focusd-island-settings") ?? "{}") as { expandedScale?: number }).expandedScale;
+    const storedScale = () => (JSON.parse(localStorage.getItem("deep-island-settings") ?? "{}") as { expandedScale?: number }).expandedScale;
     const previewIsland = element<HTMLElement>(".island-preview__island--expanded");
     const previewWidth = () => previewIsland.getBoundingClientRect().width;
     const originalPreviewWidth = previewWidth();
     check(sizeSlider.type === "range" && sizeSlider.min === "0.85" && sizeSlider.max === "1.2" && sizeSlider.step === "0.01" && sizeSlider.value === "1",
       "The expanded size is a slider from 0.85 to 1.2 in steps of 0.01, at 1 by default");
-    localStorage.removeItem("focusd-island-panel-preview");
+    localStorage.removeItem("deep-island-panel-preview");
     const setRange = (input: HTMLInputElement, value: string) => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
       input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -144,12 +144,12 @@ if (!automated) {
     await act(async () => { setRange(sizeSlider, "1.05"); });
     await act(async () => { setRange(sizeSlider, "1.12"); });
     const sizeRow = sizeSlider.closest(".settings-row") ?? document.body;
-    check(storedScale() !== 1.12 && !localStorage.getItem("focusd-island-panel-preview") && sizeRow.querySelector(".settings-slider__value")?.textContent === "1.12x",
+    check(storedScale() !== 1.12 && !localStorage.getItem("deep-island-panel-preview") && sizeRow.querySelector(".settings-slider__value")?.textContent === "1.12x",
       "Dragging the expanded size shows the value but neither stores it nor resizes the island yet");
     check(Math.abs(previewWidth() / originalPreviewWidth - 1.12) < 0.01,
       "The drawing above the slider follows the unsaved size in real time");
     await act(async () => { window.dispatchEvent(new PointerEvent("pointerup")); });
-    const preview = JSON.parse(localStorage.getItem("focusd-island-panel-preview") ?? "{}") as { mode?: string };
+    const preview = JSON.parse(localStorage.getItem("deep-island-panel-preview") ?? "{}") as { mode?: string };
     check(storedScale() === 1.12 && preview.mode === "expanded", "Letting go stores 1.12 and opens the island to show it");
     await act(async () => { setRange(sizeSlider, "1"); });
     await act(async () => { sizeSlider.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true })); });
@@ -184,10 +184,10 @@ if (!automated) {
     check(detachedSwitch?.checked && !commands.includes("dock_settings_window"), "Settings start in a separate window by default");
     await act(async () => { detachedSwitch!.click(); });
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
-    check(localStorage.getItem("focusd-island-detached-settings") === "false" && commands.includes("dock_settings_window"),
+    check(localStorage.getItem("deep-island-detached-settings") === "false" && commands.includes("dock_settings_window"),
       "Switching it off from the window moves settings back into the island");
     await act(async () => { detachedSwitch!.click(); });
-    check(localStorage.getItem("focusd-island-detached-settings") === "true" && detachedSwitch!.checked,
+    check(localStorage.getItem("deep-island-detached-settings") === "true" && detachedSwitch!.checked,
       "Choosing the separate window is saved on its own");
     const lockRow = [...document.querySelectorAll<HTMLElement>(".settings-row")].find((row) => row.querySelector(".settings-row__title")?.textContent === "锁定小岛位置");
     const lockSwitch = lockRow?.querySelector<HTMLInputElement>("[role='switch']");
@@ -195,7 +195,7 @@ if (!automated) {
     await act(async () => { lockSwitch!.click(); });
     await openPage("appearance");
     await openPage("general");
-    check((JSON.parse(localStorage.getItem("focusd-island-settings") ?? "{}") as { positionLocked?: boolean }).positionLocked === true
+    check((JSON.parse(localStorage.getItem("deep-island-settings") ?? "{}") as { positionLocked?: boolean }).positionLocked === true
       && [...document.querySelectorAll<HTMLElement>(".settings-row")].find((row) => row.textContent?.includes("锁定小岛位置"))?.querySelector<HTMLInputElement>("[role='switch']")?.checked,
       "Locking the position is saved and stays on after changing pages");
 
@@ -205,8 +205,8 @@ if (!automated) {
     check(agentPolls() === pollsAway, "Agent status is not polled while its page is closed");
 
     await act(async () => {
-      localStorage.setItem("focusd-island-settings-focus", JSON.stringify({ section: "savePath", requestedAt: Date.now() }));
-      window.dispatchEvent(new StorageEvent("storage", { key: "focusd-island-settings-focus", newValue: "x", storageArea: localStorage }));
+      localStorage.setItem("deep-island-settings-focus", JSON.stringify({ section: "savePath", requestedAt: Date.now() }));
+      window.dispatchEvent(new StorageEvent("storage", { key: "deep-island-settings-focus", newValue: "x", storageArea: localStorage }));
     });
     check(element(".settings-sidebar__item[data-category='todos']").getAttribute("aria-current") === "page", "A save path request from the island opens the todos page");
     check(document.querySelector(".editor-panel .save-path-panel--attention"), "A save path request from the island highlights the save path");
@@ -234,7 +234,7 @@ if (!automated) {
     await act(async () => { element<HTMLButtonElement>(".mail-settings__form button[type='submit']").click(); });
     check(mailCalls.some((call) => call.command === "connect_qq_mail" && call.args.host === "imap.example.edu.cn") && rows().length === 2,
       "Adding a mailbox sends the typed server and lists it");
-    const saved = JSON.parse(localStorage.getItem("focusd-island-qq-mail-settings") ?? "{}") as { accounts?: { email: string; host: string }[] };
+    const saved = JSON.parse(localStorage.getItem("deep-island-qq-mail-settings") ?? "{}") as { accounts?: { email: string; host: string }[] };
     check(saved.accounts?.some((account) => account.email === "new@example.edu.cn" && account.host === "imap.example.edu.cn"),
       "The typed server is saved with the mailbox");
 
@@ -265,12 +265,12 @@ if (!automated) {
     const dshSwitch = agentRow("DeepSeek Harness（DSH）")?.querySelector<HTMLInputElement>("[role='switch']");
     check(dshSwitch?.checked, "DSH source is enabled by default");
     await act(async () => { dshSwitch!.click(); });
-    check((JSON.parse(localStorage.getItem("focusd-island-settings") ?? "{}") as { agentShowDsh?: boolean }).agentShowDsh === false, "Switching DSH off persists the source preference");
+    check((JSON.parse(localStorage.getItem("deep-island-settings") ?? "{}") as { agentShowDsh?: boolean }).agentShowDsh === false, "Switching DSH off persists the source preference");
     check(!document.querySelector(".session-filter__form"), "Hide-session rules are no longer offered");
     const soundSwitch = agentRow("AI Agent 音效")?.querySelector<HTMLInputElement>("[role='switch']");
     check(soundSwitch?.checked, "Agent sounds are a single switch on the sessions page, on by default");
     await act(async () => { soundSwitch!.click(); });
-    check((JSON.parse(localStorage.getItem("focusd-island-agent-sounds") ?? "{}") as { enabled?: boolean }).enabled === false, "Switching agent sounds off is saved");
+    check((JSON.parse(localStorage.getItem("deep-island-agent-sounds") ?? "{}") as { enabled?: boolean }).enabled === false, "Switching agent sounds off is saved");
     const approvalSwitch = agentRow("在岛上允许或拒绝 Agent 的操作")?.querySelector<HTMLInputElement>("[role='switch']");
     check(approvalSwitch && !approvalSwitch.checked, "Approving on the island sits on the sessions page, off by default");
 
@@ -287,7 +287,7 @@ if (!automated) {
     await act(async () => {
       document.querySelectorAll<HTMLElement>(".reorder-list__handle")[2].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
     });
-    const savedPlayers = JSON.parse(localStorage.getItem("focusd-island-music-sources") ?? "[]") as { id: string; label: string }[];
+    const savedPlayers = JSON.parse(localStorage.getItem("deep-island-music-sources") ?? "[]") as { id: string; label: string }[];
     check(players().join() === "Spotify,网易云音乐,QQ音乐" && savedPlayers.map((source) => source.id).join() === "Spotify.exe,cloudmusic.exe,QQMusic"
       && savedPlayers[1].label === "网易云音乐", "Moving a player saves the order in the same key and format");
 
@@ -307,7 +307,7 @@ if (!automated) {
       await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
     };
     const recordButtonText = () => element(".editor-panel .shortcut-record-button").textContent;
-    const storedShortcut = () => (JSON.parse(localStorage.getItem("focusd-island-translation-settings") ?? "{}") as { shortcut?: string }).shortcut;
+    const storedShortcut = () => (JSON.parse(localStorage.getItem("deep-island-translation-settings") ?? "{}") as { shortcut?: string }).shortcut;
     await openPage("translation");
     await record({ key: "!", code: "Digit1", ctrlKey: true, shiftKey: true }, { focusMoves: false });
     check(translationShortcutCalls[translationShortcutCalls.length - 1] === "Ctrl+Shift+1" && storedShortcut() === "Ctrl+Shift+1",
@@ -353,7 +353,7 @@ if (!automated) {
 
     // About: one group holds the community group (red dots lead to it until it is opened), the star
     // and the tip; no update row, history or issue links (the changelog and the group took them over).
-    localStorage.removeItem("focusd-island-community-invite-seen");
+    localStorage.removeItem("deep-island-community-invite-seen");
     await openPage("about");
     const linkCard = [...document.querySelectorAll<HTMLElement>(".settings-group__card")].find((card) => card.querySelector(".project-link"));
     const linkTitles = [...(linkCard?.querySelectorAll<HTMLElement>(".project-link__copy strong") ?? [])].map((title) => title.textContent);
@@ -368,7 +368,7 @@ if (!automated) {
     check(communityToggle.getAttribute("aria-expanded") === "true"
       && document.querySelector(".community-group__code img")?.getAttribute("src")?.startsWith("https://island.flyliu.org/community/wechat-group.jpg?t=") === true,
       "Opening the group shows its code from the website, asked for afresh");
-    check(!document.querySelector(".settings-sidebar__dot, .community-group__dot") && localStorage.getItem("focusd-island-community-invite-seen") === "true",
+    check(!document.querySelector(".settings-sidebar__dot, .community-group__dot") && localStorage.getItem("deep-island-community-invite-seen") === "true",
       "Opening the group clears both red dots and remembers it");
     await act(async () => { communityToggle.click(); });
     check(!document.querySelector(".community-group__code"), "Clicking the group again closes the code");
