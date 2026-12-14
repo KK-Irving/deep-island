@@ -17,6 +17,7 @@ import * as clock from "../sections/clock.ts";
 import * as countdown from "../sections/countdown.ts";
 import * as pomodoro from "../sections/pomodoro.ts";
 import * as calendarWidget from "../sections/calendarWidget.ts";
+import * as performance from "../sections/performance.ts";
 import * as settings from "../sections/settings/index.ts";
 
 const zhCN: Translations = {
@@ -56,6 +57,8 @@ const zhCN: Translations = {
   pomodoro: pomodoro.zhCN,
 
   calendarWidget: calendarWidget.zhCN,
+
+  performance: performance.zhCN,
 
   settings: settings.zhCN,
 };

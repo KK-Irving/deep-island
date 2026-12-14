@@ -16,6 +16,7 @@ import type { ClockText } from "./sections/clock";
 import type { CountdownText } from "./sections/countdown";
 import type { PomodoroText } from "./sections/pomodoro";
 import type { CalendarWidgetText } from "./sections/calendarWidget";
+import type { PerformanceText } from "./sections/performance";
 import type { SettingsText } from "./sections/settings/index";
 
 export type LocaleCode = "zh-CN" | "en";
@@ -56,6 +57,8 @@ export type Translations = {
   pomodoro: PomodoroText;
 
   calendarWidget: CalendarWidgetText;
+
+  performance: PerformanceText;
 
   settings: SettingsText;
 };

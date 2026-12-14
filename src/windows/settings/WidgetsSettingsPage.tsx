@@ -123,6 +123,14 @@ export function WidgetsSettingsPage({
           </SettingsRow>
         )}
       </SettingsGroup>
+
+      <SettingsGroup title={t.performance.settingsTitle}>
+        <SettingsToggleRow
+          title={t.performance.enable}
+          checked={settings.performanceEnabled}
+          onChange={(performanceEnabled) => onSettingsChange({ ...settings, performanceEnabled })}
+        />
+      </SettingsGroup>
     </>
   );
 }

@@ -107,6 +107,7 @@ export const DEFAULT_SETTINGS: IslandSettings = {
   weatherLocationName: "",
   weatherLatitude: 0,
   weatherLongitude: 0,
+  performanceEnabled: false,
   shelfExpandOnDrop: true,
   shelfAutoCleanupDays: 0,
   shelfRemoveMissing: true,

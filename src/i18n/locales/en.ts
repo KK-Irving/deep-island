@@ -17,6 +17,7 @@ import * as clock from "../sections/clock.ts";
 import * as countdown from "../sections/countdown.ts";
 import * as pomodoro from "../sections/pomodoro.ts";
 import * as calendarWidget from "../sections/calendarWidget.ts";
+import * as performance from "../sections/performance.ts";
 import * as settings from "../sections/settings/index.ts";
 
 const en: Translations = {
@@ -53,6 +54,8 @@ const en: Translations = {
   pomodoro: pomodoro.en,
 
   calendarWidget: calendarWidget.en,
+
+  performance: performance.en,
 
   settings: settings.en,
 };

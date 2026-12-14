@@ -50,7 +50,8 @@ export function useIslandFeatures({
     countdown: settings.countdownEnabled,
     focus: settings.focusEnabled,
     calendar: settings.calendarEnabled,
-  }), [clipboardEnabled, qqEnabled, settings.agentStatusEnabled, settings.calendarEnabled, settings.clockEnabled, settings.countdownEnabled, settings.focusEnabled, settings.mailEnabled, settings.musicEnabled, settings.shelfEnabled, settings.todoEnabled, settings.translationEnabled, settings.translationTarget, wechatEnabled]);
+    performance: settings.performanceEnabled,
+  }), [clipboardEnabled, qqEnabled, settings.agentStatusEnabled, settings.calendarEnabled, settings.clockEnabled, settings.countdownEnabled, settings.focusEnabled, settings.mailEnabled, settings.musicEnabled, settings.performanceEnabled, settings.shelfEnabled, settings.todoEnabled, settings.translationEnabled, settings.translationTarget, wechatEnabled]);
 
   useEffect(() => {
     const next = resolveIslandPage(page, features);

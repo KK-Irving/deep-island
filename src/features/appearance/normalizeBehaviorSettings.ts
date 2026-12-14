@@ -49,6 +49,7 @@ export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null 
     focusDefaultMinutes: oneOf(POMODORO_MINUTES, settings?.focusDefaultMinutes, DEFAULT_SETTINGS.focusDefaultMinutes),
     calendarEnabled: settings?.calendarEnabled === true,
     ...weatherLocationFields(settings),
+    performanceEnabled: settings?.performanceEnabled === true,
     shelfAutoCleanupDays: oneOf(SHELF_CLEANUP_DAYS, settings?.shelfAutoCleanupDays, DEFAULT_SETTINGS.shelfAutoCleanupDays),
     ...normalizeLyricsSettings(settings),
     mailEnabled: settings?.mailEnabled !== false,

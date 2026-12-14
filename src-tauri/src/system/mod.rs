@@ -3,6 +3,7 @@
 
 pub(crate) mod fullscreen;
 pub(crate) mod theme_file;
+pub(crate) mod performance;
 pub(crate) mod startup;
 pub(crate) mod todo_export;
 pub(crate) mod update_channel;
@@ -44,6 +45,7 @@ macro_rules! tauri_commands {
             crate::system::update_channel::updater_download,
             crate::system::update_channel::updater_install,
             crate::system::theme_file::save_theme_file,
+            crate::system::performance::get_system_load,
         ] $($rest)*)
     };
 }

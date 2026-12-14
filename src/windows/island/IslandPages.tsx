@@ -26,6 +26,7 @@ import { CountdownPanel } from "../../features/countdown/CountdownPanel";
 import { PomodoroPanel } from "../../features/pomodoro/PomodoroPanel";
 import type { PomodoroController } from "../../features/pomodoro/usePomodoro";
 import { CalendarPanel } from "../../features/calendar/CalendarPanel";
+import { PerformancePanel } from "../../features/performance/PerformancePanel";
 import { getTodoScrollStartRows } from "./layout";
 import type { useIslandAgentAlerts } from "./useIslandAgentAlerts";
 import type { useIslandFeatures } from "./useIslandFeatures";
@@ -167,6 +168,7 @@ export function IslandPages({
             : null}
         />
       )}
+      {page === "performance" && <PerformancePanel active={mode === "expanded"} />}
     </>
   );
 }
