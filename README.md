@@ -11,7 +11,7 @@
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-blue">
 </p>
 
-<p><a href="#english">English</a> · 简体中文</p>
+<p>简体中文 · <a href="README.en.md">English</a></p>
 
 </div>
 
@@ -88,26 +88,4 @@ Deep Island 站在两个开源项目的肩膀上，特此致谢：
 
 本项目以 **GPL-3.0** 协议开源，见 [LICENSE](LICENSE)。这与上游 fly-island 对 3.0.8 之后版本的许可一致。
 
-> 自动更新端点默认置空（`tauri.conf.json → plugins.updater.endpoints = []`），不会从上游仓库拉取更新，应用内「检查更新」会静默失败。要启用自有更新通道，填入你自己的 `latest.json` 端点与签名公钥，流程见 [docs/updater.md](docs/updater.md)。「设置 → 关于」里的仓库、交流群二维码等链接仍指向上游，作为 GPL 署名；换成自己的渠道时一并替换。
-
----
-
-<div align="center"><a id="english"></a>
-
-## Deep Island (English)
-
-</div>
-
-Deep Island is a Windows-first desktop efficiency tool: a transparent, borderless, always-on-top island at the top of the screen that collects frequent actions into one collapsible, expandable capsule, cutting down window switching. It expands into a page panel when you need it and returns to a compact capsule when you are done; it can also tuck into a thin line at the screen edge.
-
-A single front-end entry dispatches three windows by the `?window=` parameter: the island itself (`main`), the quick-translation window (`translation`), and the settings window (`settings`).
-
-**Features:** an AI Agent status light (Claude Code / Codex / DeepSeek Harness sessions, with on-island approvals and usage rings), media control with synced lyrics, clipboard history, quick translation, tasks / notes / archive, QQ / WeChat / mail alerts, a file shelf, and desktop widgets you enable under **Settings → Widgets** (all off by default): a clock with six faces, a calendar with Chinese lunar dates / solar terms / festivals and today's weather, a countdown, a focus timer, and a performance monitor (CPU / memory / battery). Appearance covers capsule or standard corners, material (solid / frosted / acrylic), animation speed, opacity, sizes, colours and fonts.
-
-**Stack:** React 19 + TypeScript (strict) + Vite 7; Tauri 2; Rust 2021 with the `windows` crate (all `unsafe` confined to `src-tauri/src/win32/`); `lunar-javascript` (MIT) for lunar dates and Open-Meteo for weather; pnpm, with `node:test` for front-end unit tests.
-
-**Develop:** `pnpm install`, then `pnpm tauri dev` (desktop), `pnpm check` (typecheck + lint + size + unit tests), `pnpm build` (front end), `cargo test --manifest-path src-tauri/Cargo.toml` (Rust), `pnpm tauri build` (full package). Requires Node 20+, pnpm, the Rust MSVC toolchain, Visual Studio C++ Build Tools and the WebView2 runtime.
-
-**Acknowledgements:** Deep Island builds on two open-source projects. It is **forked from [fly-island](https://github.com/flyl1u/fly-island)** (formerly FocuSD Island, by [flyl1u](https://github.com/flyl1u), GPL-3.0), which provides the island and all of its core features; rebranding differences are in [FORK-NOTES.md](FORK-NOTES.md). The desktop widgets (clock, calendar/lunar/weather, countdown, focus timer, performance) are a **feature reference** from **[Lume Desktop](https://github.com/HloongDev/Lumedesktop)** (by Lume, AGPL-3.0); they were **reimplemented in Deep Island's own React stack with no Lume source code copied**, so they carry none of Lume's AGPL-3.0 or trademark terms, and Deep Island does not use the "Lume" name, logo or icons.
-
-**License:** GPL-3.0 (see [LICENSE](LICENSE)). Auto-update endpoints are empty by default; see [docs/updater.md](docs/updater.md) to wire your own channel.
+> 自动更新端点默认置空（`tauri.conf.json → plugins.updater.endpoints = []`），不会从上游仓库拉取更新，应用内「检查更新」会静默失败。要启用自有更新通道，填入你自己的 `latest.json` 端点与签名公钥，流程见 [docs/updater.md](docs/updater.md)。

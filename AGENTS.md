@@ -47,7 +47,7 @@ Deep Island 是 Windows 优先的桌面效率工具，以透明、无边框、�
 ├── scripts/             # release/ 发布、签名与 latest.json 生成；根目录放开发流程脚本：行数检查、浏览器回归页运行器（run-regression.mjs）、dev 前停止运行中的岛屿
 ├── docs/                # 专题文档（功能说明放在根目录）；architecture/ 架构，design/ 界面设计约定
 ├── DESIGN.md            # 已确认的界面设计约定：全局方向；各区域的约定在 docs/design/
-└── README.md             # 中英文项目说明
+└── README.md / README.en.md  # 项目说明：中文 README.md，英文 README.en.md，二者互链
 ```
 
 注意：被 `include_str!` 编译进 Rust 二进制的脚本放在使用它们的模块旁边（`src-tauri/src/agent_status/hooks/`、`src-tauri/src/qq_notifications/`），修改它们按 Rust 改动验证。
@@ -153,5 +153,5 @@ Deep Island 是 Windows 优先的桌面效率工具，以透明、无边框、�
 ## 文档
 
 - 源码保持项目当前编码风格；中文文档使用 UTF-8。
-- README 包含中英文说明，更新时不要破坏现有的双语结构。
+- 项目说明分中英两份：中文在 `README.md`，英文在 `README.en.md`，两者在顶部互链。更新其一时同步另一份，保持内容对应。
 - 界面方向的决定记录在 `DESIGN.md`（全局方向）和 `docs/design/<区域>.md`（各区域，改哪块只改那一份）；功能专题文档放在 `docs/`；架构变化更新 `docs/architecture/overview.md`，数据存放位置写进 `data-storage.md`，对外契约（localStorage key、事件、命令、文件格式）写进 `contracts.md`。

@@ -13,7 +13,7 @@ export const demoData = {
     todos: ["整理 3.1 的需求", "回复设计评审邮件", "给官网换上新截图"],
     clips: [
       { text: "pnpm tauri build --no-bundle" },
-      { text: "https://island.flyliu.org", note: "官网" },
+      { text: "https://github.com/KK-Irving/deep-island", note: "项目仓库" },
       { text: "会议纪要：周四前确认 3.1 的范围" },
       { text: "#151E2B 深蓝声场" },
       { text: "官网首页的标题改成「常用的，就在上方」" },
@@ -92,7 +92,7 @@ export const demoData = {
     todos: ["Scope the 3.1 release", "Reply to the design review", "New screenshots for the website"],
     clips: [
       { text: "pnpm tauri build --no-bundle" },
-      { text: "https://island.flyliu.org", note: "Website" },
+      { text: "https://github.com/KK-Irving/deep-island", note: "Repository" },
       { text: "Meeting notes: lock the 3.1 scope by Thursday" },
       { text: "#151E2B deep blue" },
       { text: "Website headline: Your essentials, up top" },

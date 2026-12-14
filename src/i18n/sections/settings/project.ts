@@ -11,14 +11,6 @@ export type SettingsProjectText = {
   changelog: string;
   changelogAll: (count: number) => string;
   changelogLess: string;
-  /** The row that opens the WeChat group's code in place; questions and problems go there. */
-  community: string;
-  communityHint: string;
-  /** Read out for the red dot on the row until the group is first opened. */
-  communityNew: string;
-  communityCodeAlt: string;
-  communityScan: string;
-  communityLoadFailed: string;
   star: string;
   starHint: string;
   /** The sidebar link to the author's site, under About. */
@@ -52,12 +44,6 @@ export const zhCN: SettingsProjectText = {
   changelog: "更新日志",
   changelogAll: (count) => `显示全部 ${count} 个版本`,
   changelogLess: "只看最近几个版本",
-  community: "用户交流群",
-  communityHint: "遇到问题、想要新功能，都可以来群里问问、聊聊",
-  communityNew: "新",
-  communityCodeAlt: "fly-island 用户交流群的微信二维码",
-  communityScan: "用微信扫一扫加入。二维码每周更新，过期了重新点开这里就是新的。",
-  communityLoadFailed: "二维码没加载出来，检查一下网络后再点开试试。",
   star: "觉得小岛还不错？",
   starHint: "去 GitHub 给小岛一颗 Star",
   author: "关于作者",
@@ -88,12 +74,6 @@ export const en: SettingsProjectText = {
   changelog: "Changelog",
   changelogAll: (count) => `Show all ${count} versions`,
   changelogLess: "Show recent versions only",
-  community: "Community group",
-  communityHint: "Questions, ideas or problems? Come ask and chat in the group",
-  communityNew: "New",
-  communityCodeAlt: "WeChat QR code of the fly-island community group",
-  communityScan: "Scan with WeChat to join. The code changes every week; if it has expired, open this again for the new one.",
-  communityLoadFailed: "Couldn't load the QR code. Check your connection and open this again.",
   star: "Enjoying your little island?",
   starHint: "Give it a Star on GitHub",
   author: "About the author",
