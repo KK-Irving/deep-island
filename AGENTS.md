@@ -45,9 +45,9 @@ Deep Island 是 Windows 优先的桌面效率工具，以透明、无边框、�
 ├── web-demo/            # 官网的小岛实时演示：真实 IslandApp + 演示数据 mock + 模拟鼠标；`pnpm build:web-demo` 构建，官网仓库的 scripts/sync-island-demo.mjs 同步过去
 ├── tests/               # unit/ 前端单元测试、scripts/ 脚本测试（node:test，*.test.mjs）；regression/ 浏览器回归页（*.html + *.tsx）
 ├── scripts/             # release/ 发布、签名与 latest.json 生成；根目录放开发流程脚本：行数检查、浏览器回归页运行器（run-regression.mjs）、dev 前停止运行中的岛屿
-├── docs/                # 专题文档（功能说明放在根目录）；architecture/ 架构，design/ 界面设计约定，assets/ 演示视频与图片
+├── docs/                # 专题文档（功能说明放在根目录）；architecture/ 架构，design/ 界面设计约定
 ├── DESIGN.md            # 已确认的界面设计约定：全局方向；各区域的约定在 docs/design/
-└── README*.md           # 中英文项目说明
+└── README.md             # 中英文项目说明
 ```
 
 注意：被 `include_str!` 编译进 Rust 二进制的脚本放在使用它们的模块旁边（`src-tauri/src/agent_status/hooks/`、`src-tauri/src/qq_notifications/`），修改它们按 Rust 改动验证。

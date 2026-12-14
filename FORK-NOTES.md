@@ -1,6 +1,6 @@
 # Deep Island · Fork 说明（相对上游 fly-island 的全部差异）
 
-本项目 fork 自 [flyl1u/fly-island](https://github.com/flyl1u/fly-island)（GPL-3.0）。此文件记录换牌时改动的一切对外契约与内部命名，供后续开发和排查使用。上游原始 README 见 `README-upstream.md` / `README-upstream.en.md`。
+本项目 fork 自 [flyl1u/fly-island](https://github.com/flyl1u/fly-island)（GPL-3.0），原作者 [flyl1u](https://github.com/flyl1u)。此文件记录换牌时改动的一切对外契约与内部命名，供后续开发和排查使用。
 
 ## 换牌对照表
 

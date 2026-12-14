@@ -79,7 +79,7 @@ pnpm tauri build      # 完整打包
 
 Deep Island 站在两个开源项目的肩膀上，特此致谢：
 
-- **[fly-island](https://github.com/flyl1u/fly-island)（原名 FocuSD Island，作者 [flyl1u](https://github.com/flyl1u)，GPL-3.0）** — 本项目的**代码基础**，fork 自该项目。灵动岛本体、AI Agent 状态、媒体与歌词、剪贴板、翻译、待办、消息提醒、文件中转、自动更新等核心功能都来自上游的出色工作。换牌改动与对外契约差异记录在 [FORK-NOTES.md](FORK-NOTES.md)，上游原始说明保留在 [README-upstream.md](README-upstream.md) / [README-upstream.en.md](README-upstream.en.md)。
+- **[fly-island](https://github.com/flyl1u/fly-island)（原名 FocuSD Island，作者 [flyl1u](https://github.com/flyl1u)，GPL-3.0）** — 本项目的**代码基础**，fork 自该项目。灵动岛本体、AI Agent 状态、媒体与歌词、剪贴板、翻译、待办、消息提醒、文件中转、自动更新等核心功能都来自上游的出色工作。换牌改动与对外契约差异记录在 [FORK-NOTES.md](FORK-NOTES.md)。
 - **[Lume Desktop](https://github.com/HloongDev/Lumedesktop)（作者 Lume，AGPL-3.0）** — 桌面组件（时钟、日历 / 农历 / 天气、倒数日、番茄钟、性能）的**功能与交互参考**。这些组件是用 Deep Island 自己的 React 技术栈**重新实现**的，**未复制 Lume 的任何源代码**，因此不受 Lume 的 AGPL-3.0 与商标条款约束；Deep Island 不使用 “Lume” 名称、标志或图标。
 
 第三方组件：网易云进度插件（InfLink-rs、BetterNCM）为随包附带的 GPL-3.0 组件，版权归各自作者；农历计算用 MIT 许可的 `lunar-javascript`；天气数据来自 Open-Meteo。
@@ -108,6 +108,6 @@ A single front-end entry dispatches three windows by the `?window=` parameter: t
 
 **Develop:** `pnpm install`, then `pnpm tauri dev` (desktop), `pnpm check` (typecheck + lint + size + unit tests), `pnpm build` (front end), `cargo test --manifest-path src-tauri/Cargo.toml` (Rust), `pnpm tauri build` (full package). Requires Node 20+, pnpm, the Rust MSVC toolchain, Visual Studio C++ Build Tools and the WebView2 runtime.
 
-**Acknowledgements:** Deep Island builds on two open-source projects. It is **forked from [fly-island](https://github.com/flyl1u/fly-island)** (formerly FocuSD Island, by [flyl1u](https://github.com/flyl1u), GPL-3.0), which provides the island and all of its core features; rebranding differences are in [FORK-NOTES.md](FORK-NOTES.md) and the upstream READMEs are kept verbatim. The desktop widgets (clock, calendar/lunar/weather, countdown, focus timer, performance) are a **feature reference** from **[Lume Desktop](https://github.com/HloongDev/Lumedesktop)** (by Lume, AGPL-3.0); they were **reimplemented in Deep Island's own React stack with no Lume source code copied**, so they carry none of Lume's AGPL-3.0 or trademark terms, and Deep Island does not use the "Lume" name, logo or icons.
+**Acknowledgements:** Deep Island builds on two open-source projects. It is **forked from [fly-island](https://github.com/flyl1u/fly-island)** (formerly FocuSD Island, by [flyl1u](https://github.com/flyl1u), GPL-3.0), which provides the island and all of its core features; rebranding differences are in [FORK-NOTES.md](FORK-NOTES.md). The desktop widgets (clock, calendar/lunar/weather, countdown, focus timer, performance) are a **feature reference** from **[Lume Desktop](https://github.com/HloongDev/Lumedesktop)** (by Lume, AGPL-3.0); they were **reimplemented in Deep Island's own React stack with no Lume source code copied**, so they carry none of Lume's AGPL-3.0 or trademark terms, and Deep Island does not use the "Lume" name, logo or icons.
 
 **License:** GPL-3.0 (see [LICENSE](LICENSE)). Auto-update endpoints are empty by default; see [docs/updater.md](docs/updater.md) to wire your own channel.
