@@ -139,6 +139,8 @@ export type IslandSettings = {
   autoTuckRetractDelayMs: number;
   /** A tucked island slides back into view to show a new message preview. */
   revealOnMessage: boolean;
+  /** A tucked or collapsed island slides out when a song starts or the track changes. */
+  revealOnPlayback: boolean;
   expandTrigger: ExpandTrigger;
   /** Pointer rest time (ms) before a hover opens the island. */
   hoverExpandDelayMs: number;

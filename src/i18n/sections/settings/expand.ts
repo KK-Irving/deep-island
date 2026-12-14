@@ -11,6 +11,9 @@ export type SettingsExpandText = {
   tuckDelayHint: string;
   /** Unit after the number fields. */
   secondsUnit: string;
+  /** Slide a tucked island out when a song starts or the track changes. */
+  revealOnPlayback: string;
+  revealOnPlaybackHint: string;
 };
 
 export const zhCN: SettingsExpandText = {
@@ -23,6 +26,8 @@ export const zhCN: SettingsExpandText = {
   tuckDelay: "收起后贴边成细线",
   tuckDelayHint: "收起的小岛闲置多少秒后缩到屏幕顶部，只剩一条线。",
   secondsUnit: "秒",
+  revealOnPlayback: "播放时弹出",
+  revealOnPlaybackHint: "开始播放或切歌时，把贴边收起的小岛滑出来一下。",
 };
 
 export const en: SettingsExpandText = {
@@ -35,4 +40,6 @@ export const en: SettingsExpandText = {
   tuckDelay: "Tuck the collapsed island",
   tuckDelayHint: "Seconds the collapsed island sits idle before it slides up into a thin line.",
   secondsUnit: "s",
+  revealOnPlayback: "Pop out on playback",
+  revealOnPlaybackHint: "Slide a tucked island out when a song starts or the track changes.",
 };

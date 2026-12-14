@@ -84,6 +84,7 @@ export function IslandApp() {
     settings,
     navigation,
     hasMessagePreview,
+    playbackTrackKey: settings.revealOnPlayback && songPlaying ? media.mediaState.title : null,
   });
 
   const { messageSource, setMessageSource, openMessages } = useMessageView(qqMail.closeReader, openIslandPage);

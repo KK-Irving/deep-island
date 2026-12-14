@@ -52,6 +52,11 @@ function mount(name, initialArgs) {
         });
       }
     },
+    useRef(initial) {
+      const index = cursor++;
+      if (!(index in slots)) slots[index] = { current: initial };
+      return slots[index];
+    },
   };
   runInNewContext(source, { exports, require: () => react, window: browserWindow, document });
   function render(nextArgs = args) {
@@ -184,4 +189,28 @@ test("idle tucking waits for drag and IME completion and cleans up when disabled
   app.tick(20_000);
   assert.equal(tucks, 1);
   assert.equal(app.timerCount, 0);
+});
+
+test("reveal on playback fires on a track change while tucked, not on the first song or when untucked", () => {
+  let reveals = 0;
+  const reveal = () => { reveals++; };
+  // First seen key does not reveal, even while tucked (merely opening on a playing song is not a pop).
+  const app = mount("useRevealOnPlayback", ["song-a", true, reveal]);
+  assert.equal(reveals, 0);
+  // A new track while tucked reveals.
+  app.render(["song-b", true, reveal]);
+  assert.equal(reveals, 1);
+  // The same track again does not reveal.
+  app.render(["song-b", true, reveal]);
+  assert.equal(reveals, 1);
+  // A change while not tucked does not reveal, but still updates the remembered key.
+  app.render(["song-c", false, reveal]);
+  assert.equal(reveals, 1);
+  app.render(["song-c", true, reveal]);
+  assert.equal(reveals, 1);
+  // null (reveal-on-playback off, or nothing playing) never reveals and resets the baseline.
+  app.render([null, true, reveal]);
+  app.render(["song-d", true, reveal]);
+  assert.equal(reveals, 2);
+  app.unmount();
 });

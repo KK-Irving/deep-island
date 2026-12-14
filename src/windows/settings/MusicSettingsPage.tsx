@@ -4,6 +4,8 @@ import { MusicSourcePrioritySection } from "../../features/media/MusicSourcePrio
 import { useTranslation } from "../../i18n";
 import { ModuleSwitchSection } from "./ModuleSwitchSection";
 import { MediaCompatibilitySection } from "../../features/media/MediaCompatibilitySection";
+import { SettingsGroup } from "../../components/settings/SettingsGroup";
+import { SettingsToggleRow } from "../../components/settings/SettingsToggleRow";
 
 /** Settings → Music: the module switch, which player the island follows, and where lyrics come from. */
 export function MusicSettingsPage({
@@ -23,6 +25,16 @@ export function MusicSettingsPage({
         onChange={(musicEnabled) => onSettingsChange({ ...settings, musicEnabled })}
       />
       {settings.musicEnabled && <MusicSourcePrioritySection />}
+      {settings.musicEnabled && (
+        <SettingsGroup>
+          <SettingsToggleRow
+            title={t.settings.expand.revealOnPlayback}
+            description={t.settings.expand.revealOnPlaybackHint}
+            checked={settings.revealOnPlayback}
+            onChange={(revealOnPlayback) => onSettingsChange({ ...settings, revealOnPlayback })}
+          />
+        </SettingsGroup>
+      )}
       {settings.musicEnabled && <LyricsSettingsSection settings={settings} onSettingsChange={onSettingsChange} />}
       {settings.musicEnabled && <MediaCompatibilitySection />}
     </>

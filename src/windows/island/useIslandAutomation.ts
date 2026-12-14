@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function useTodoRotation(
   todoIds: string[],
@@ -80,4 +80,18 @@ export function useRevealOnMessage(hasPreview: boolean, isTucked: boolean, onRev
   useEffect(() => {
     if (hasPreview && isTucked) onReveal();
   }, [hasPreview, isTucked, onReveal]);
+}
+
+/**
+ * Slides a tucked island out when the playing track changes. `trackKey` is the current song's
+ * identity while playback should reveal (else null); a change to a new non-null key reveals. The
+ * first seen key does not reveal, so merely opening the island on a playing song is not a pop.
+ */
+export function useRevealOnPlayback(trackKey: string | null, isTucked: boolean, onReveal: () => void) {
+  const previous = useRef<string | null>(trackKey);
+  useEffect(() => {
+    const changed = trackKey !== null && trackKey !== previous.current;
+    previous.current = trackKey;
+    if (changed && isTucked) onReveal();
+  }, [trackKey, isTucked, onReveal]);
 }

@@ -30,6 +30,8 @@ export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null 
     tuckDelaySeconds: wholeSeconds(settings?.tuckDelaySeconds, TUCK_DELAY_SECONDS, TUCK_DELAY_SECONDS.default),
     // Game mode: on unless turned off. Tucking while full screen stays at its default (off).
     gameDoNotDisturb: settings?.gameDoNotDisturb !== false,
+    // Reveal on playback defaults off: only an explicit true turns it on.
+    revealOnPlayback: settings?.revealOnPlayback === true,
     expandTrigger: settings?.expandTrigger === "hover" ? "hover" : "click",
     // Module switches: anything but an explicit false keeps the module on.
     todoEnabled: settings?.todoEnabled !== false,

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { IslandSettings } from "../../features/appearance/types";
 import { listenIslandHover } from "./api";
 import { idlePlan } from "./idleCollapse";
-import { useIdleTuck, useRevealOnMessage } from "./useIslandAutomation";
+import { useIdleTuck, useRevealOnMessage, useRevealOnPlayback } from "./useIslandAutomation";
 import { isEditingText } from "./useHoverExpand";
 import type { useIslandNavigation } from "./useIslandNavigation";
 import { useTuckPeek } from "./useTuckPeek";
@@ -11,13 +11,15 @@ type IslandTuckingOptions = {
   settings: IslandSettings;
   navigation: ReturnType<typeof useIslandNavigation>;
   hasMessagePreview: boolean;
+  /** The playing track's identity while reveal-on-playback is on, else null. A change reveals. */
+  playbackTrackKey: string | null;
 };
 
 /**
  * Collapsing the open island once the cursor has been away long enough (A), tucking the
  * collapsed island away when idle (B), sliding it out for what needs to be seen, and ending a peek.
  */
-export function useIslandTucking({ settings, navigation, hasMessagePreview }: IslandTuckingOptions) {
+export function useIslandTucking({ settings, navigation, hasMessagePreview, playbackTrackKey }: IslandTuckingOptions) {
   const { mode, page, isTucked, isPeeking, peekRetractDelayMs, idleTuck, collapseIsland, revealIsland, endPeek } = navigation;
   const isHovering = useIslandHovering();
   // A showing preview holds the idle timer, which then restarts in full once it ends.
@@ -38,6 +40,7 @@ export function useIslandTucking({ settings, navigation, hasMessagePreview }: Is
     plan?.action === "collapse" ? collapseWhenIdle : tuckWhenIdle,
   );
   useRevealOnMessage(hasMessagePreview, isTucked, revealIsland);
+  useRevealOnPlayback(playbackTrackKey, isTucked, revealIsland);
   useTuckPeek(isPeeking, endPeek, peekRetractDelayMs ?? undefined);
 }
 
