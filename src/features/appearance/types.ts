@@ -42,7 +42,10 @@ export type CollapsedItem = "agent" | "lyrics" | "todo";
  */
 export type CollapsedSlot = "text" | "mail" | "shelf" | "music" | "agents";
 /** The page dots in the expanded island's header, which the user can drag into any order. */
-export type PageDot = "todo" | "music" | "clipboard" | "shelf" | "translation";
+export type PageDot = "todo" | "music" | "clipboard" | "shelf" | "translation" | "clock";
+
+/** The clock faces the island clock page can draw. Mirrors CLOCK_STYLES in features/clock/clockFormat.ts. */
+export type ClockStyle = "simple" | "progress" | "digital" | "date" | "flip" | "pixel";
 
 export type IslandSettings = {
   topEdgeLayoutVersion: 1;
@@ -145,6 +148,10 @@ export type IslandSettings = {
   shelfEnabled: boolean;
   /** Off hides the island's translate button and releases the global translation shortcut. */
   translationEnabled: boolean;
+  /** The clock widget page: off hides its header dot and page. */
+  clockEnabled: boolean;
+  /** Which clock face the clock page draws. */
+  clockStyle: ClockStyle;
   /** Where translation opens: its own window, or a page of the expanded island. */
   translationTarget: TranslationTarget;
   /** Dragging files onto a collapsed or tucked island opens the shelf as a drop zone. */

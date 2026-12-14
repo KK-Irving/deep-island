@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, ClipboardList, Info, Languages, ListTodo, MessageCircle, MessagesSquare, Music, Palette, Plug, SlidersHorizontal, UserRound, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, ClipboardList, Info, LayoutGrid, Languages, ListTodo, MessageCircle, MessagesSquare, Music, Palette, Plug, SlidersHorizontal, UserRound, type LucideIcon } from "lucide-react";
 import { isTauri } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { PROJECT_AUTHOR_URL } from "../../features/updater/projectLinks";
@@ -16,6 +16,7 @@ const CATEGORY_ICONS: Record<SettingsCategory, LucideIcon> = {
   music: Music,
   clipboard: ClipboardList,
   translation: Languages,
+  widgets: LayoutGrid,
   agents: MessagesSquare,
   agentConnect: Plug,
   about: Info,

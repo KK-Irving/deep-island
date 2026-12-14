@@ -4,6 +4,7 @@ import { DEFAULT_SETTINGS } from "./settingsDefaults.ts";
 import { normalizeOrder } from "../../utils/order.ts";
 import { AUTO_COLLAPSE_SECONDS, TUCK_DELAY_SECONDS, COLLAPSED_ITEMS, COLLAPSED_SLOTS, PAGE_DOTS, SHELF_CLEANUP_DAYS, oneOf } from "./settingsLimits.ts";
 import type { IslandSettings, LegacyIslandSettings } from "./types";
+import { CLOCK_STYLES } from "../clock/clockFormat.ts";
 
 /** Todos, tucking and opening, module switches, the file shelf and lyrics. */
 export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null | undefined) {
@@ -35,6 +36,9 @@ export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null 
     agentTitleEnabled: settings?.agentTitleEnabled !== false,
     shelfEnabled: settings?.shelfEnabled !== false,
     translationEnabled: settings?.translationEnabled !== false,
+    // New widget pages default off: only an explicit true turns the clock on.
+    clockEnabled: settings?.clockEnabled === true,
+    clockStyle: oneOf(CLOCK_STYLES, settings?.clockStyle, DEFAULT_SETTINGS.clockStyle),
     shelfAutoCleanupDays: oneOf(SHELF_CLEANUP_DAYS, settings?.shelfAutoCleanupDays, DEFAULT_SETTINGS.shelfAutoCleanupDays),
     ...normalizeLyricsSettings(settings),
     mailEnabled: settings?.mailEnabled !== false,

@@ -1,0 +1,97 @@
+.clock-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+  padding: var(--space-4, 16px);
+  min-height: 160px;
+  color: var(--island-text, #fff);
+  text-align: center;
+  overflow: hidden;
+}
+
+.clock-panel__time {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.clock-panel__text {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 64px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.clock-panel__seconds {
+  font-size: 28px;
+  opacity: 0.6;
+  margin-left: 2px;
+}
+
+.clock-panel__colon {
+  font-size: 56px;
+  font-weight: 300;
+  opacity: 0.7;
+}
+
+.clock-panel__date {
+  font-size: 14px;
+  opacity: 0.65;
+}
+
+.clock-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md, 12px);
+  background: var(--control-surface, rgba(255, 255, 255, 0.08));
+  font-size: 56px;
+  font-weight: 400;
+  transition: transform 120ms ease;
+}
+
+/* Progress face: a ring filled by how far the day has gone. */
+.clock-panel--progress .clock-panel__progress {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--accent, #3ae489) calc(var(--clock-day-progress, 0) * 360deg),
+    var(--control-surface, rgba(255, 255, 255, 0.1)) 0
+  );
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%);
+  mask: radial-gradient(circle, transparent 60%, #000 61%);
+}
+
+.clock-panel--progress .clock-panel__text {
+  font-size: 48px;
+}
+
+/* Pixel face: the island's pixel font, when it is on the body sets --font-pixel. */
+.clock-panel--pixel .clock-cell {
+  font-family: var(--font-pixel, monospace);
+  font-size: 44px;
+  min-width: 56px;
+}
+
+.clock-panel--date .clock-panel__text {
+  font-size: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock-cell {
+    transition: none;
+  }
+}

@@ -21,6 +21,7 @@ import { MusicPlayerPanel } from "../../features/media/MusicPlayerPanel";
 import type { useMediaState } from "../../features/media/useMediaState";
 import { FileShelfPanel } from "../../features/file-shelf/FileShelfPanel";
 import type { useFileShelf } from "../../features/file-shelf/useFileShelf";
+import { ClockPanel } from "../../features/clock/ClockPanel";
 import { getTodoScrollStartRows } from "./layout";
 import type { useIslandAgentAlerts } from "./useIslandAgentAlerts";
 import type { useIslandFeatures } from "./useIslandFeatures";
@@ -149,6 +150,7 @@ export function IslandPages({
           scrollStartRows={getTodoScrollStartRows(settings.maxPanelHeight)}
         />
       )}
+      {page === "clock" && <ClockPanel style={settings.clockStyle} active={mode === "expanded"} />}
     </>
   );
 }

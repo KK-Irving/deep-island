@@ -7,6 +7,7 @@ export const SETTINGS_CATEGORIES = [
   "translation",
   "clipboard",
   "messages",
+  "widgets",
   "agents",
   "agentConnect",
   "about",
@@ -23,7 +24,7 @@ export type SettingsGroup = "basics" | "features" | "agents";
  */
 export const SETTINGS_GROUPS: readonly { label: SettingsGroup | null; categories: readonly SettingsCategory[] }[] = [
   { label: "basics", categories: ["general", "appearance"] },
-  { label: "features", categories: ["todos", "music", "translation", "clipboard", "messages"] },
+  { label: "features", categories: ["todos", "music", "translation", "clipboard", "messages", "widgets"] },
   { label: "agents", categories: ["agents", "agentConnect"] },
   { label: null, categories: ["about"] },
 ];

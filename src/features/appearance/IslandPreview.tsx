@@ -38,6 +38,11 @@ export function IslandPreview({ settings }: { settings: IslandSettings }) {
     glass && "island-preview__island--glass",
     settings.marginY > 0 && "island-preview__island--detached",
   ].filter(Boolean).join(" ");
+  // The preview mirrors the header, which shows a page's dot only while its feature is on. The
+  // clock defaults off, so it joins the preview only once enabled.
+  const previewPageOrder = settings.clockEnabled
+    ? settings.pageOrder
+    : settings.pageOrder.filter((dot) => dot !== "clock");
 
   return (
     <figure
@@ -56,7 +61,7 @@ export function IslandPreview({ settings }: { settings: IslandSettings }) {
       </div>
       <div className="island-preview__desktop">
         <div className={`${islandClass} island-preview__island--expanded`}>
-          <AgentPagePreview pageOrder={settings.pageOrder} pageButtonStyle={settings.pageButtonStyle} />
+          <AgentPagePreview pageOrder={previewPageOrder} pageButtonStyle={settings.pageButtonStyle} />
         </div>
         <figcaption className="island-preview__caption">{text.expanded}</figcaption>
       </div>

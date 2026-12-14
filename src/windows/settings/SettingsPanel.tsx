@@ -11,6 +11,7 @@ import { MessagesSettingsPage } from "./MessagesSettingsPage";
 import { SETTINGS_FOCUS_STORAGE_KEY, takeFocusRequest } from "./storage";
 import { TodosSettingsPage } from "./TodosSettingsPage";
 import { TranslationSettingsPage } from "./TranslationSettingsPage";
+import { WidgetsSettingsPage } from "./WidgetsSettingsPage";
 import { AboutSettingsPage } from "./AboutSettingsPage";
 import { DEFAULT_SETTINGS, withAppearanceFrom } from "../../features/appearance/settings";
 import { ResetAppearanceButton } from "../../features/appearance/ResetAppearanceButton";
@@ -110,6 +111,7 @@ export function SettingsPanel({
       {category === "translation" && <TranslationSettingsPage settings={settings} onSettingsChange={setSettings} />}
       {category === "clipboard" && <ClipboardSettingsPage settings={settings} onSettingsChange={setSettings} />}
       {category === "music" && <MusicSettingsPage settings={settings} onSettingsChange={setSettings} />}
+      {category === "widgets" && <WidgetsSettingsPage settings={settings} onSettingsChange={setSettings} />}
       {category === "agents" && <AgentSettingsPage settings={settings} onSettingsChange={setSettings} onOpenConnect={() => setCategory("agentConnect")} />}
       {category === "agentConnect" && <AgentConnectSettingsPage />}
       {category === "about" && <AboutSettingsPage />}

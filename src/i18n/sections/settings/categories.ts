@@ -16,6 +16,8 @@ export type SettingsCategoriesText = {
   music: string;
   clipboard: string;
   translation: string;
+  /** The desktop-widget page: clock and the other island widgets. */
+  widgets: string;
   /** The file shelf's group on the Clipboard page. */
   shelf: string;
   /** The AI Agent group's pages. */
@@ -40,6 +42,7 @@ export const zhCN: SettingsCategoriesText = {
   music: "音乐",
   clipboard: "剪贴板与文件",
   translation: "翻译",
+  widgets: "桌面组件",
   shelf: "文件中转",
   agents: "会话与提醒",
   agentConnect: "连接",
@@ -62,6 +65,7 @@ export const en: SettingsCategoriesText = {
   music: "Music",
   clipboard: "Clipboard & files",
   translation: "Translation",
+  widgets: "Widgets",
   shelf: "File shelf",
   agents: "Sessions & alerts",
   agentConnect: "Connection",

@@ -89,6 +89,9 @@ export const DEFAULT_SETTINGS: IslandSettings = {
   shelfEnabled: true,
   translationEnabled: true,
   translationTarget: "island",
+  // New widget pages default off, so upgrading never adds a page the user did not ask for.
+  clockEnabled: false,
+  clockStyle: "simple",
   shelfExpandOnDrop: true,
   shelfAutoCleanupDays: 0,
   shelfRemoveMissing: true,
