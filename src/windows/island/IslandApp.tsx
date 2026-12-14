@@ -29,6 +29,7 @@ import { useIslandNavigation } from "./useIslandNavigation";
 import { useIslandTodos } from "./useIslandTodos";
 import { useIslandTucking } from "./useIslandTucking";
 import { useIslandShelf } from "./useIslandShelf";
+import { useIslandPomodoro } from "./useIslandPomodoro";
 import { useIslandHover } from "./useIslandHover";
 import { useIslandTranslation } from "./useIslandTranslation";
 import { useMessageView } from "./useMessageView";
@@ -113,6 +114,7 @@ export function IslandApp() {
     collapseIsland,
   });
   const { fileShelf, isShelfDropping } = useIslandShelf(settings, navigation);
+  const pomodoro = useIslandPomodoro();
   const expandedIslandHeight = getExpandedIslandHeight({
     page,
     todoPageMode,
@@ -254,6 +256,7 @@ export function IslandApp() {
           fileShelf={fileShelf}
           isShelfDropping={isShelfDropping}
           notebookProps={notebookProps}
+          pomodoro={pomodoro}
         />
       </IslandShell>
     </main>

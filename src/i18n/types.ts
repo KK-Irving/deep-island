@@ -14,6 +14,7 @@ import type { ClipboardText } from "./sections/clipboard";
 import type { FileShelfText } from "./sections/fileShelf";
 import type { ClockText } from "./sections/clock";
 import type { CountdownText } from "./sections/countdown";
+import type { PomodoroText } from "./sections/pomodoro";
 import type { SettingsText } from "./sections/settings/index";
 
 export type LocaleCode = "zh-CN" | "en";
@@ -50,6 +51,8 @@ export type Translations = {
   clock: ClockText;
 
   countdown: CountdownText;
+
+  pomodoro: PomodoroText;
 
   settings: SettingsText;
 };

@@ -15,6 +15,7 @@ import * as clipboard from "../sections/clipboard.ts";
 import * as fileShelf from "../sections/fileShelf.ts";
 import * as clock from "../sections/clock.ts";
 import * as countdown from "../sections/countdown.ts";
+import * as pomodoro from "../sections/pomodoro.ts";
 import * as settings from "../sections/settings/index.ts";
 
 const zhCN: Translations = {
@@ -50,6 +51,8 @@ const zhCN: Translations = {
   clock: clock.zhCN,
 
   countdown: countdown.zhCN,
+
+  pomodoro: pomodoro.zhCN,
 
   settings: settings.zhCN,
 };

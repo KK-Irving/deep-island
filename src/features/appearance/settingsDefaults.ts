@@ -96,6 +96,8 @@ export const DEFAULT_SETTINGS: IslandSettings = {
   countdownDate: "",
   countdownTitle: "",
   countdownReminder: false,
+  focusEnabled: false,
+  focusDefaultMinutes: 25,
   shelfExpandOnDrop: true,
   shelfAutoCleanupDays: 0,
   shelfRemoveMissing: true,

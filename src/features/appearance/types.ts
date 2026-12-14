@@ -42,7 +42,7 @@ export type CollapsedItem = "agent" | "lyrics" | "todo";
  */
 export type CollapsedSlot = "text" | "mail" | "shelf" | "music" | "agents";
 /** The page dots in the expanded island's header, which the user can drag into any order. */
-export type PageDot = "todo" | "music" | "clipboard" | "shelf" | "translation" | "clock" | "countdown";
+export type PageDot = "todo" | "music" | "clipboard" | "shelf" | "translation" | "clock" | "countdown" | "focus";
 
 /** The clock faces the island clock page can draw. Mirrors CLOCK_STYLES in features/clock/clockFormat.ts. */
 export type ClockStyle = "simple" | "progress" | "digital" | "date" | "flip" | "pixel";
@@ -160,6 +160,10 @@ export type IslandSettings = {
   countdownTitle: string;
   /** Pop up once on the island on the target day. */
   countdownReminder: boolean;
+  /** The focus-timer (pomodoro) widget page: off hides its header dot and page. */
+  focusEnabled: boolean;
+  /** The focus session length first offered, in minutes; one of POMODORO_MINUTES. */
+  focusDefaultMinutes: number;
   /** Where translation opens: its own window, or a page of the expanded island. */
   translationTarget: TranslationTarget;
   /** Dragging files onto a collapsed or tucked island opens the shelf as a drop zone. */

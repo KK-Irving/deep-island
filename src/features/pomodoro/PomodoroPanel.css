@@ -1,0 +1,81 @@
+.pomodoro-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4, 16px);
+  padding: var(--space-4, 16px);
+  min-height: 180px;
+  color: var(--island-text, #fff);
+}
+
+.pomodoro-panel__ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--accent, #3ae489) calc(var(--pomodoro-progress, 0) * 360deg),
+    var(--control-surface, rgba(255, 255, 255, 0.12)) 0
+  );
+}
+
+/* The face sits inside the ring, leaving only a rim of the gradient showing. */
+.pomodoro-panel__ring::before {
+  content: "";
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: var(--island-fill, #0d0d0f);
+}
+
+.pomodoro-panel__remaining {
+  position: relative;
+  font-size: 40px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.pomodoro-panel__lengths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.pomodoro-panel__length {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--control-surface, rgba(255, 255, 255, 0.1));
+  color: inherit;
+  font-size: 13px;
+}
+
+.pomodoro-panel__length--default {
+  background: var(--accent, #3ae489);
+  color: #06281a;
+}
+
+.pomodoro-panel__controls {
+  display: flex;
+  gap: var(--space-3, 12px);
+}
+
+.pomodoro-panel__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--control-surface, rgba(255, 255, 255, 0.1));
+  color: inherit;
+}
+
+.pomodoro-panel__button:hover {
+  background: var(--control-surface-strong, rgba(255, 255, 255, 0.18));
+}

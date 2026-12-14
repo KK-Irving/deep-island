@@ -43,7 +43,8 @@ export function IslandPreview({ settings }: { settings: IslandSettings }) {
   const previewPageOrder = settings.pageOrder.filter(
     (dot) =>
       (dot !== "clock" || settings.clockEnabled) &&
-      (dot !== "countdown" || settings.countdownEnabled),
+      (dot !== "countdown" || settings.countdownEnabled) &&
+      (dot !== "focus" || settings.focusEnabled),
   );
 
   return (

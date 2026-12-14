@@ -18,9 +18,11 @@ export type IslandFeatures = {
   clock: boolean;
   /** The countdown widget page is on. */
   countdown: boolean;
+  /** The focus-timer widget page is on. */
+  focus: boolean;
 };
 
-const PAGE_ORDER: IslandPage[] = ["todo", "music", "clipboard", "shelf", "qq", "agents", "translation", "clock", "countdown"];
+const PAGE_ORDER: IslandPage[] = ["todo", "music", "clipboard", "shelf", "qq", "agents", "translation", "clock", "countdown", "focus"];
 const SOURCE_ORDER: MessageSource[] = ["wechat", "qq", "qqMail"];
 
 export function isPageEnabled(page: IslandPage, features: IslandFeatures): boolean {

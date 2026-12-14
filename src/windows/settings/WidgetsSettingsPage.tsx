@@ -5,6 +5,7 @@ import { SettingsSelect } from "../../components/settings/SettingsSelect";
 import { SettingsToggleRow } from "../../components/settings/SettingsToggleRow";
 import { CLOCK_STYLES } from "../../features/clock/clockFormat";
 import { MAX_COUNTDOWN_TITLE } from "../../features/countdown/countdownMath";
+import { POMODORO_MINUTES } from "../../features/pomodoro/pomodoroTimer";
 import type { ClockStyle, IslandSettings } from "../../features/appearance/types";
 import { useTranslation } from "../../i18n";
 
@@ -18,6 +19,7 @@ export function WidgetsSettingsPage({
 }) {
   const t = useTranslation();
   const clockStyleOptions = CLOCK_STYLES.map((style) => ({ value: style, label: t.clock.styles[style] }));
+  const focusLengthOptions = POMODORO_MINUTES.map((minutes) => ({ value: String(minutes), label: t.pomodoro.minutes(minutes) }));
 
   return (
     <>
@@ -74,6 +76,27 @@ export function WidgetsSettingsPage({
               onChange={(countdownReminder) => onSettingsChange({ ...settings, countdownReminder })}
             />
           </>
+        )}
+      </SettingsGroup>
+
+      <SettingsGroup title={t.pomodoro.settingsTitle}>
+        <SettingsToggleRow
+          title={t.pomodoro.enable}
+          checked={settings.focusEnabled}
+          onChange={(focusEnabled) => onSettingsChange({ ...settings, focusEnabled })}
+        />
+        {settings.focusEnabled && (
+          <SettingsRow
+            title={t.pomodoro.defaultLengthLabel}
+            control={
+              <SettingsSelect<string>
+                value={String(settings.focusDefaultMinutes)}
+                options={focusLengthOptions}
+                ariaLabel={t.pomodoro.defaultLengthLabel}
+                onChange={(value) => onSettingsChange({ ...settings, focusDefaultMinutes: Number(value) })}
+              />
+            }
+          />
         )}
       </SettingsGroup>
     </>

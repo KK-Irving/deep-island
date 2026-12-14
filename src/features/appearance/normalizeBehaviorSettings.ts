@@ -6,6 +6,7 @@ import { AUTO_COLLAPSE_SECONDS, TUCK_DELAY_SECONDS, COLLAPSED_ITEMS, COLLAPSED_S
 import type { IslandSettings, LegacyIslandSettings } from "./types";
 import { CLOCK_STYLES } from "../clock/clockFormat.ts";
 import { normalizeCountdownTarget } from "../countdown/countdownMath.ts";
+import { POMODORO_MINUTES } from "../pomodoro/pomodoroTimer.ts";
 
 /** Todos, tucking and opening, module switches, the file shelf and lyrics. */
 export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null | undefined) {
@@ -42,6 +43,8 @@ export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null 
     clockStyle: oneOf(CLOCK_STYLES, settings?.clockStyle, DEFAULT_SETTINGS.clockStyle),
     countdownEnabled: settings?.countdownEnabled === true,
     ...countdownFields(settings),
+    focusEnabled: settings?.focusEnabled === true,
+    focusDefaultMinutes: oneOf(POMODORO_MINUTES, settings?.focusDefaultMinutes, DEFAULT_SETTINGS.focusDefaultMinutes),
     shelfAutoCleanupDays: oneOf(SHELF_CLEANUP_DAYS, settings?.shelfAutoCleanupDays, DEFAULT_SETTINGS.shelfAutoCleanupDays),
     ...normalizeLyricsSettings(settings),
     mailEnabled: settings?.mailEnabled !== false,

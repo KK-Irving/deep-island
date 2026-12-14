@@ -81,6 +81,7 @@ export function IslandHeader({
     translation: t.translator.title,
     clock: t.clock.title,
     countdown: t.countdown.title,
+    focus: t.pomodoro.title,
   };
   const reorderDots = useCallback(
     (next: PageDot[]) => onPageOrderChange([...next, ...pageOrder.filter((dot) => !next.includes(dot))]),
