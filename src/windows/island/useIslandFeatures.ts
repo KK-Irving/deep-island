@@ -47,7 +47,8 @@ export function useIslandFeatures({
     agents: settings.agentStatusEnabled,
     translation: settings.translationEnabled && settings.translationTarget === "island",
     clock: settings.clockEnabled,
-  }), [clipboardEnabled, qqEnabled, settings.agentStatusEnabled, settings.clockEnabled, settings.mailEnabled, settings.musicEnabled, settings.shelfEnabled, settings.todoEnabled, settings.translationEnabled, settings.translationTarget, wechatEnabled]);
+    countdown: settings.countdownEnabled,
+  }), [clipboardEnabled, qqEnabled, settings.agentStatusEnabled, settings.clockEnabled, settings.countdownEnabled, settings.mailEnabled, settings.musicEnabled, settings.shelfEnabled, settings.todoEnabled, settings.translationEnabled, settings.translationTarget, wechatEnabled]);
 
   useEffect(() => {
     const next = resolveIslandPage(page, features);

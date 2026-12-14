@@ -42,7 +42,7 @@ export type CollapsedItem = "agent" | "lyrics" | "todo";
  */
 export type CollapsedSlot = "text" | "mail" | "shelf" | "music" | "agents";
 /** The page dots in the expanded island's header, which the user can drag into any order. */
-export type PageDot = "todo" | "music" | "clipboard" | "shelf" | "translation" | "clock";
+export type PageDot = "todo" | "music" | "clipboard" | "shelf" | "translation" | "clock" | "countdown";
 
 /** The clock faces the island clock page can draw. Mirrors CLOCK_STYLES in features/clock/clockFormat.ts. */
 export type ClockStyle = "simple" | "progress" | "digital" | "date" | "flip" | "pixel";
@@ -152,6 +152,14 @@ export type IslandSettings = {
   clockEnabled: boolean;
   /** Which clock face the clock page draws. */
   clockStyle: ClockStyle;
+  /** The countdown widget page: off hides its header dot and page. */
+  countdownEnabled: boolean;
+  /** The countdown target day, YYYY-MM-DD; empty until the user sets one. */
+  countdownDate: string;
+  /** The countdown's title, shown above the day count. */
+  countdownTitle: string;
+  /** Pop up once on the island on the target day. */
+  countdownReminder: boolean;
   /** Where translation opens: its own window, or a page of the expanded island. */
   translationTarget: TranslationTarget;
   /** Dragging files onto a collapsed or tucked island opens the shelf as a drop zone. */

@@ -1,4 +1,4 @@
-import { Clipboard, Clock, FolderInput, Languages, ListChecks, Music2, type LucideIcon } from "lucide-react";
+import { Clipboard, Clock, FolderInput, Hourglass, Languages, ListChecks, Music2, type LucideIcon } from "lucide-react";
 import type { PageDot } from "./types";
 
 export const PAGE_ICONS: Record<PageDot, LucideIcon> = {
@@ -8,4 +8,5 @@ export const PAGE_ICONS: Record<PageDot, LucideIcon> = {
   shelf: FolderInput,
   translation: Languages,
   clock: Clock,
+  countdown: Hourglass,
 };

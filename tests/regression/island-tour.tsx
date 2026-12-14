@@ -177,9 +177,9 @@ if (!automated) {
     };
     await drag(".dot-button--todo", ".dot-button--clipboard");
     const savedOrder = JSON.parse(localStorage.getItem("deep-island-settings") ?? "{}").pageOrder as string[] | undefined;
-    // The clock dot is off in this tour, so it is not among the rendered dots, but the saved order
-    // still carries it at the end (normalizeOrder appends dots a saved order lacks).
-    check(dotOrder().join() === "music,clipboard,todo,shelf,translation" && savedOrder?.join() === "music,clipboard,todo,shelf,translation,clock" && island().className === pageBefore,
+    // The widget dots (clock, countdown) are off in this tour, so they are not among the rendered
+    // dots, but the saved order still carries them at the end (normalizeOrder appends missing dots).
+    check(dotOrder().join() === "music,clipboard,todo,shelf,translation" && savedOrder?.join() === "music,clipboard,todo,shelf,translation,clock,countdown" && island().className === pageBefore,
       `拖动页面圆点可以调整顺序并保存，拖完不切页（${dotOrder().join()}）`);
     await drag(".dot-button--todo", ".dot-button--music");
     check(dotOrder()[0] === "todo", "圆点可以拖回原来的位置");

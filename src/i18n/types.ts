@@ -13,6 +13,7 @@ import type { TodoText } from "./sections/todo";
 import type { ClipboardText } from "./sections/clipboard";
 import type { FileShelfText } from "./sections/fileShelf";
 import type { ClockText } from "./sections/clock";
+import type { CountdownText } from "./sections/countdown";
 import type { SettingsText } from "./sections/settings/index";
 
 export type LocaleCode = "zh-CN" | "en";
@@ -47,6 +48,8 @@ export type Translations = {
   fileShelf: FileShelfText;
 
   clock: ClockText;
+
+  countdown: CountdownText;
 
   settings: SettingsText;
 };

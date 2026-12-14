@@ -22,6 +22,7 @@ import type { useMediaState } from "../../features/media/useMediaState";
 import { FileShelfPanel } from "../../features/file-shelf/FileShelfPanel";
 import type { useFileShelf } from "../../features/file-shelf/useFileShelf";
 import { ClockPanel } from "../../features/clock/ClockPanel";
+import { CountdownPanel } from "../../features/countdown/CountdownPanel";
 import { getTodoScrollStartRows } from "./layout";
 import type { useIslandAgentAlerts } from "./useIslandAgentAlerts";
 import type { useIslandFeatures } from "./useIslandFeatures";
@@ -151,6 +152,7 @@ export function IslandPages({
         />
       )}
       {page === "clock" && <ClockPanel style={settings.clockStyle} active={mode === "expanded"} />}
+      {page === "countdown" && <CountdownPanel target={{ date: settings.countdownDate, title: settings.countdownTitle }} active={mode === "expanded"} />}
     </>
   );
 }

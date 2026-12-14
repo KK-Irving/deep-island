@@ -80,6 +80,7 @@ export function IslandHeader({
     shelf: t.island.shelf,
     translation: t.translator.title,
     clock: t.clock.title,
+    countdown: t.countdown.title,
   };
   const reorderDots = useCallback(
     (next: PageDot[]) => onPageOrderChange([...next, ...pageOrder.filter((dot) => !next.includes(dot))]),

@@ -5,6 +5,7 @@ import { normalizeOrder } from "../../utils/order.ts";
 import { AUTO_COLLAPSE_SECONDS, TUCK_DELAY_SECONDS, COLLAPSED_ITEMS, COLLAPSED_SLOTS, PAGE_DOTS, SHELF_CLEANUP_DAYS, oneOf } from "./settingsLimits.ts";
 import type { IslandSettings, LegacyIslandSettings } from "./types";
 import { CLOCK_STYLES } from "../clock/clockFormat.ts";
+import { normalizeCountdownTarget } from "../countdown/countdownMath.ts";
 
 /** Todos, tucking and opening, module switches, the file shelf and lyrics. */
 export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null | undefined) {
@@ -39,6 +40,8 @@ export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null 
     // New widget pages default off: only an explicit true turns the clock on.
     clockEnabled: settings?.clockEnabled === true,
     clockStyle: oneOf(CLOCK_STYLES, settings?.clockStyle, DEFAULT_SETTINGS.clockStyle),
+    countdownEnabled: settings?.countdownEnabled === true,
+    ...countdownFields(settings),
     shelfAutoCleanupDays: oneOf(SHELF_CLEANUP_DAYS, settings?.shelfAutoCleanupDays, DEFAULT_SETTINGS.shelfAutoCleanupDays),
     ...normalizeLyricsSettings(settings),
     mailEnabled: settings?.mailEnabled !== false,
@@ -53,4 +56,14 @@ export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null 
 function wholeSeconds(value: unknown, range: { min: number; max: number }, fallback: number) {
   if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
   return Math.min(range.max, Math.max(range.min, Math.round(value)));
+}
+
+/** The countdown's saved target day, title and reminder, each repaired to a usable value. */
+function countdownFields(settings: LegacyIslandSettings | null | undefined) {
+  const target = normalizeCountdownTarget({ date: settings?.countdownDate, title: settings?.countdownTitle });
+  return {
+    countdownDate: target.date,
+    countdownTitle: target.title,
+    countdownReminder: settings?.countdownReminder === true,
+  } satisfies Partial<IslandSettings>;
 }

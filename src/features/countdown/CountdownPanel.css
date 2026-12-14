@@ -1,0 +1,59 @@
+.countdown-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 8px);
+  padding: var(--space-4, 16px);
+  min-height: 160px;
+  color: var(--island-text, #fff);
+  text-align: center;
+}
+
+.countdown-panel__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.countdown-panel__headline {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+
+.countdown-panel__count {
+  font-size: 72px;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-panel__unit {
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+.countdown-panel__today {
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--accent, #3ae489);
+}
+
+.countdown-panel__date {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.countdown-panel__empty {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* A passed target reads in a dimmer, retrospective tone. */
+.countdown-panel--past .countdown-panel__count {
+  opacity: 0.55;
+}

@@ -39,10 +39,12 @@ export function IslandPreview({ settings }: { settings: IslandSettings }) {
     settings.marginY > 0 && "island-preview__island--detached",
   ].filter(Boolean).join(" ");
   // The preview mirrors the header, which shows a page's dot only while its feature is on. The
-  // clock defaults off, so it joins the preview only once enabled.
-  const previewPageOrder = settings.clockEnabled
-    ? settings.pageOrder
-    : settings.pageOrder.filter((dot) => dot !== "clock");
+  // widget pages (clock, countdown) default off, so each joins the preview only once enabled.
+  const previewPageOrder = settings.pageOrder.filter(
+    (dot) =>
+      (dot !== "clock" || settings.clockEnabled) &&
+      (dot !== "countdown" || settings.countdownEnabled),
+  );
 
   return (
     <figure
