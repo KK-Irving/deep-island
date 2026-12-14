@@ -1,0 +1,6 @@
+# 发布说明目录
+#
+# 每次 `pnpm release` 会在此生成 `vX.Y.Z.md`，它既是 GitHub Release 正文，
+# 也是「关于」页更新日志（ChangelogSection）与 latest.json 的 notes 来源。
+# 上游 fly-island 的历史发布说明（v0.2.x–v3.0.8）已随换牌移除；此处从本项目
+# 自己的第一个发布开始累积。暂无发布说明时目录保持为空。

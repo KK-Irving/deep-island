@@ -1,6 +1,6 @@
 # 架构总览
 
-本文描述 Deep Island 的运行时架构、目标代码结构、从现有文件到目标位置的迁移映射，以及对外契约清单。编码规则见 [AGENTS.md](../../AGENTS.md)、[src/AGENTS.md](../../src/AGENTS.md) 和 [src-tauri/AGENTS.md](../../src-tauri/AGENTS.md)，迁移步骤见 [refactor-plan.md](refactor-plan.md)。
+本文描述 Deep Island 的运行时架构、目标代码结构，以及对外契约清单。编码规则见 [AGENTS.md](../../AGENTS.md)、[src/AGENTS.md](../../src/AGENTS.md) 和 [src-tauri/AGENTS.md](../../src-tauri/AGENTS.md)。
 
 ## 运行时架构
 
@@ -36,7 +36,7 @@ Agent 的 DSH 桌面端来源由 `agent_status/dsh_sessions.rs`（只读本地�
 
 ## 目标结构
 
-前端和 Rust 的目标目录树，以及各目录的职责，分别见 [src/AGENTS.md](../../src/AGENTS.md#目标结构) 和 [src-tauri/AGENTS.md](../../src-tauri/AGENTS.md#目标结构)。本文只记录迁移映射。
+前端和 Rust 的目标目录树，以及各目录的职责，分别见 [src/AGENTS.md](../../src/AGENTS.md#目标结构) 和 [src-tauri/AGENTS.md](../../src-tauri/AGENTS.md#目标结构)。
 
 ### 前端依赖方向
 
@@ -48,7 +48,6 @@ main.tsx → windows/ → features/ → components/、lib/、utils/、i18n/、st
 
 - [data-storage.md](data-storage.md)：每项数据存在哪里、由哪个模块负责
 - [contracts.md](contracts.md)：对外契约清单（localStorage key、事件、命令与文件格式）
-- [migration-map.md](migration-map.md)：结构重构时旧文件到新位置的对照
 
 ## 媒体诊断与本地校准
 

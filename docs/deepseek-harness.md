@@ -14,7 +14,7 @@ DSH 会话、宿主标识、余额环和来源开关接入 Agent 页。会话完
 | [DataElement](https://github.com/dataelement/dsh-desktop) | 18,424 | DSH Desktop.exe | %APPDATA%/dsh-desktop/harness |
 | [anywhere-labs Stable/Beta/NEXT](https://github.com/anywhere-labs/dsh-desktop) | 35,860 | DSH Desktop.exe / DSH Desktop Beta.exe / DSH NEXT.exe | ~/.dsh / ~/.dsh-beta；支持已保存绝对目录选择 |
 
-目录选择只用于会话读取，不改变余额凭据来源。仅通过其他进程环境变量配置的任意目录不自动发现。完整源码依据、凭据、窗口和限制见 [调研记录](investigations/deepseek-harness-integration.md)。
+目录选择只用于会话读取，不改变余额凭据来源。仅通过其他进程环境变量配置的任意目录不自动发现。
 
 | 文件 | 用途 |
 |---|---|

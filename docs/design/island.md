@@ -24,7 +24,7 @@
 - **岛内的方框也用连续圆角**（2026-11-10，用户要求：岛里的框要苹果的圆角，待办的圆角不好看）：待办条目、输入框、笔记本页签、卡片、剪贴板行和缩略图、翻译框、消息与邮件、音乐封面、文件中转、岛内设置页的分组卡片和控件，都和岛同一条曲线。`tokens.css` 里一套刻度 `--corner-xs / sm / md / lg / xl / 2xl`（苹果半径 4 / 6 / 8 / 10 / 12 / 16），和 `corner-shape: var(--corner-shape)` 成对使用；支持 `corner-shape` 时按 1.4 倍半径画 superellipse(1.6)，不支持时退回同样大小的普通圆角（岛本身也一样退回 42 / 1.4 = 30px 的圆角），尺寸和嵌套不变。原来散落的 4–18px 圆角按就近刻度换成这些 token。胶囊（按钮、页面圆点、开关）和圆形保持正圆：superellipse 会把它们的两端压方。嵌套规则：里面的框圆角 = 外框圆角 − 两者间距（CSS 半径），不小于 `--corner-xs`；面板用 `--island-panel-radius`，面板里贴着 16px 内边距的框可用 `--island-card-radius`。Agent 页的样式（另一个会话负责）暂时还是旧的 `--radius-*` 普通圆角，之后换成同一套 token 即可。
 - 待办：页签四角同一个圆角（原来上 7 下 4 的不对称圆角加一条底影）；条目列表不再比上面的输入框窄 4px（滚动条的位置改用负外边距让出）。
 - 旧设置里的 `islandCornerRadius`、`islandCornerShape` 照旧不读取（按默认值），localStorage key 不变。
-- 调研与对比页见 `docs/investigations/corner-shape-compare.html`（当时比较了圆角与 squircle）。
+- 圆角形状在 squircle 与圆弧之间可选（`islandCornerShape`），默认 squircle。
 
 ## 顶边贴合
 
