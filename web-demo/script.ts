@@ -19,6 +19,7 @@ export const PAGE_BUTTONS: Record<IslandPage, string> = {
   clock: ".dot-button--clock",
   countdown: ".dot-button--countdown",
   focus: ".dot-button--focus",
+  calendar: ".dot-button--calendar",
 };
 
 export type Segment = { page: IslandPage; run: (actor: Actor, data: DemoContent) => Promise<void> };

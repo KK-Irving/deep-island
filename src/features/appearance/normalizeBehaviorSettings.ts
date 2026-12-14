@@ -45,6 +45,8 @@ export function normalizeBehaviorSettings(settings: LegacyIslandSettings | null 
     ...countdownFields(settings),
     focusEnabled: settings?.focusEnabled === true,
     focusDefaultMinutes: oneOf(POMODORO_MINUTES, settings?.focusDefaultMinutes, DEFAULT_SETTINGS.focusDefaultMinutes),
+    calendarEnabled: settings?.calendarEnabled === true,
+    ...weatherLocationFields(settings),
     shelfAutoCleanupDays: oneOf(SHELF_CLEANUP_DAYS, settings?.shelfAutoCleanupDays, DEFAULT_SETTINGS.shelfAutoCleanupDays),
     ...normalizeLyricsSettings(settings),
     mailEnabled: settings?.mailEnabled !== false,
@@ -69,4 +71,15 @@ function countdownFields(settings: LegacyIslandSettings | null | undefined) {
     countdownTitle: target.title,
     countdownReminder: settings?.countdownReminder === true,
   } satisfies Partial<IslandSettings>;
+}
+
+/** The saved weather location: a name with in-range coordinates, or cleared when either is unusable. */
+function weatherLocationFields(settings: LegacyIslandSettings | null | undefined) {
+  const name = typeof settings?.weatherLocationName === "string" ? settings.weatherLocationName.slice(0, 80) : "";
+  const latitude = Number(settings?.weatherLatitude);
+  const longitude = Number(settings?.weatherLongitude);
+  const valid = name !== "" && Number.isFinite(latitude) && Number.isFinite(longitude)
+    && latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180;
+  if (!valid) return { weatherLocationName: "", weatherLatitude: 0, weatherLongitude: 0 } satisfies Partial<IslandSettings>;
+  return { weatherLocationName: name, weatherLatitude: latitude, weatherLongitude: longitude } satisfies Partial<IslandSettings>;
 }

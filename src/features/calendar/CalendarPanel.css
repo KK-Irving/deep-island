@@ -1,0 +1,109 @@
+.calendar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  padding: var(--space-3, 12px);
+  color: var(--island-text, #fff);
+}
+
+.calendar-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+}
+
+.calendar-panel__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.calendar-panel__month {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.calendar-panel__weather {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.calendar-panel__weather--error {
+  opacity: 0.5;
+}
+
+.calendar-panel__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--control-surface, rgba(255, 255, 255, 0.08));
+  color: inherit;
+}
+
+.calendar-panel__nav:hover {
+  background: var(--control-surface-strong, rgba(255, 255, 255, 0.16));
+}
+
+.calendar-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendar-panel__weekday {
+  padding: 2px 0;
+  font-size: 11px;
+  text-align: center;
+  opacity: 0.5;
+}
+
+.calendar-panel__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md, 10px);
+  padding: 2px;
+}
+
+.calendar-panel__day {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-panel__badge {
+  font-size: 9px;
+  opacity: 0.6;
+  line-height: 1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-panel__cell--muted {
+  opacity: 0.35;
+}
+
+.calendar-panel__cell--today {
+  background: var(--accent, #3ae489);
+  color: #06281a;
+}
+
+.calendar-panel__cell--today .calendar-panel__badge {
+  opacity: 0.85;
+}
+
+/* A festival day's badge picks up the accent, unless today already recolours the cell. */
+.calendar-panel__cell--festival:not(.calendar-panel__cell--today) .calendar-panel__badge {
+  color: var(--accent, #3ae489);
+  opacity: 0.9;
+}

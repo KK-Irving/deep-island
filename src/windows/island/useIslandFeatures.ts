@@ -49,7 +49,8 @@ export function useIslandFeatures({
     clock: settings.clockEnabled,
     countdown: settings.countdownEnabled,
     focus: settings.focusEnabled,
-  }), [clipboardEnabled, qqEnabled, settings.agentStatusEnabled, settings.clockEnabled, settings.countdownEnabled, settings.focusEnabled, settings.mailEnabled, settings.musicEnabled, settings.shelfEnabled, settings.todoEnabled, settings.translationEnabled, settings.translationTarget, wechatEnabled]);
+    calendar: settings.calendarEnabled,
+  }), [clipboardEnabled, qqEnabled, settings.agentStatusEnabled, settings.calendarEnabled, settings.clockEnabled, settings.countdownEnabled, settings.focusEnabled, settings.mailEnabled, settings.musicEnabled, settings.shelfEnabled, settings.todoEnabled, settings.translationEnabled, settings.translationTarget, wechatEnabled]);
 
   useEffect(() => {
     const next = resolveIslandPage(page, features);

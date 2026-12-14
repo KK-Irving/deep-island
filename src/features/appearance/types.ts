@@ -42,7 +42,7 @@ export type CollapsedItem = "agent" | "lyrics" | "todo";
  */
 export type CollapsedSlot = "text" | "mail" | "shelf" | "music" | "agents";
 /** The page dots in the expanded island's header, which the user can drag into any order. */
-export type PageDot = "todo" | "music" | "clipboard" | "shelf" | "translation" | "clock" | "countdown" | "focus";
+export type PageDot = "todo" | "music" | "clipboard" | "shelf" | "translation" | "clock" | "countdown" | "focus" | "calendar";
 
 /** The clock faces the island clock page can draw. Mirrors CLOCK_STYLES in features/clock/clockFormat.ts. */
 export type ClockStyle = "simple" | "progress" | "digital" | "date" | "flip" | "pixel";
@@ -164,6 +164,13 @@ export type IslandSettings = {
   focusEnabled: boolean;
   /** The focus session length first offered, in minutes; one of POMODORO_MINUTES. */
   focusDefaultMinutes: number;
+  /** The calendar widget page: off hides its header dot and page. */
+  calendarEnabled: boolean;
+  /** The saved weather location's display name; empty when none is set (the calendar then shows no weather). */
+  weatherLocationName: string;
+  /** The saved weather location's latitude; NaN-safe sentinel 0 with an empty name means unset. */
+  weatherLatitude: number;
+  weatherLongitude: number;
   /** Where translation opens: its own window, or a page of the expanded island. */
   translationTarget: TranslationTarget;
   /** Dragging files onto a collapsed or tucked island opens the shelf as a drop zone. */

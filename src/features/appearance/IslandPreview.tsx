@@ -44,7 +44,8 @@ export function IslandPreview({ settings }: { settings: IslandSettings }) {
     (dot) =>
       (dot !== "clock" || settings.clockEnabled) &&
       (dot !== "countdown" || settings.countdownEnabled) &&
-      (dot !== "focus" || settings.focusEnabled),
+      (dot !== "focus" || settings.focusEnabled) &&
+      (dot !== "calendar" || settings.calendarEnabled),
   );
 
   return (

@@ -6,6 +6,7 @@ import { SettingsToggleRow } from "../../components/settings/SettingsToggleRow";
 import { CLOCK_STYLES } from "../../features/clock/clockFormat";
 import { MAX_COUNTDOWN_TITLE } from "../../features/countdown/countdownMath";
 import { POMODORO_MINUTES } from "../../features/pomodoro/pomodoroTimer";
+import { WeatherLocationField } from "../../features/calendar/WeatherLocationField";
 import type { ClockStyle, IslandSettings } from "../../features/appearance/types";
 import { useTranslation } from "../../i18n";
 
@@ -97,6 +98,29 @@ export function WidgetsSettingsPage({
               />
             }
           />
+        )}
+      </SettingsGroup>
+
+      <SettingsGroup title={t.calendarWidget.settingsTitle}>
+        <SettingsToggleRow
+          title={t.calendarWidget.enable}
+          checked={settings.calendarEnabled}
+          onChange={(calendarEnabled) => onSettingsChange({ ...settings, calendarEnabled })}
+        />
+        {settings.calendarEnabled && (
+          <SettingsRow title={t.calendarWidget.locationLabel}>
+            <WeatherLocationField
+              location={settings.weatherLocationName
+                ? { name: settings.weatherLocationName, latitude: settings.weatherLatitude, longitude: settings.weatherLongitude }
+                : null}
+              onChange={(location) => onSettingsChange({
+                ...settings,
+                weatherLocationName: location?.name ?? "",
+                weatherLatitude: location?.latitude ?? 0,
+                weatherLongitude: location?.longitude ?? 0,
+              })}
+            />
+          </SettingsRow>
         )}
       </SettingsGroup>
     </>

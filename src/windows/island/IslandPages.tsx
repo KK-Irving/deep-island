@@ -25,6 +25,7 @@ import { ClockPanel } from "../../features/clock/ClockPanel";
 import { CountdownPanel } from "../../features/countdown/CountdownPanel";
 import { PomodoroPanel } from "../../features/pomodoro/PomodoroPanel";
 import type { PomodoroController } from "../../features/pomodoro/usePomodoro";
+import { CalendarPanel } from "../../features/calendar/CalendarPanel";
 import { getTodoScrollStartRows } from "./layout";
 import type { useIslandAgentAlerts } from "./useIslandAgentAlerts";
 import type { useIslandFeatures } from "./useIslandFeatures";
@@ -158,6 +159,14 @@ export function IslandPages({
       {page === "clock" && <ClockPanel style={settings.clockStyle} active={mode === "expanded"} />}
       {page === "countdown" && <CountdownPanel target={{ date: settings.countdownDate, title: settings.countdownTitle }} active={mode === "expanded"} />}
       {page === "focus" && <PomodoroPanel controller={pomodoro} defaultMinutes={settings.focusDefaultMinutes} />}
+      {page === "calendar" && (
+        <CalendarPanel
+          active={mode === "expanded"}
+          location={settings.weatherLocationName
+            ? { name: settings.weatherLocationName, latitude: settings.weatherLatitude, longitude: settings.weatherLongitude }
+            : null}
+        />
+      )}
     </>
   );
 }
