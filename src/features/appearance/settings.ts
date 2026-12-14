@@ -29,6 +29,8 @@ export const APPEARANCE_SETTING_KEYS = [
   "appearanceMode",
   "fontFamily",
   "pageButtonStyle",
+  "islandMaterial",
+  "islandAnimationSpeed",
   "glassIntensity",
   "opacity",
   "collapsedScale",

@@ -10,7 +10,8 @@
   --island-spring-open: linear(0, 0.0335, 0.1145, 0.2201, 0.3345, 0.4474, 0.5522, 0.6455, 0.7259, 0.7931, 0.8479, 0.8917, 0.9257, 0.9516, 0.9708, 0.9846, 0.9941, 1.0005, 1.0044, 1.0066, 1.0076, 1.0077, 1.0073, 1.0066, 1.0055, 1.0043, 1.003, 1.0015, 1);
   --island-spring-close: linear(0, 0.067, 0.2057, 0.3589, 0.5005, 0.6204, 0.7168, 0.7917, 0.8486, 0.8909, 0.922, 0.9446, 0.9609, 0.9725, 0.9808, 0.9866, 0.9908, 0.9942, 0.9972, 1);
   --island-motion: var(--island-spring-close);
-  --island-motion-duration: 380ms;
+  /* The animation-speed setting (stageStyle.ts) scales the close/open durations; 1 leaves them. */
+  --island-motion-duration: calc(380ms * var(--island-anim-scale, 1));
   /*
    * The two sizes (Appearance), from the stage (stageStyle.ts). Nothing animates a scale: the
    * shape below takes its scaled size in px, and the collapsed bar and the page panel each keep
@@ -70,6 +71,18 @@
   overflow: hidden;
   border-radius: inherit;
   corner-shape: var(--island-corner-shape, round);
+}
+
+/*
+ * Material (Appearance → Material): frosted and acrylic blur the desktop behind the island and
+ * dim the fill a touch so content stays readable. Solid adds neither (the default), so the look
+ * is unchanged unless the user picks a material. The blur and alpha come from stageStyle.ts.
+ */
+.island--material-frosted .island__surface,
+.island--material-acrylic .island__surface {
+  backdrop-filter: blur(var(--island-material-blur, 0)) saturate(1.1);
+  -webkit-backdrop-filter: blur(var(--island-material-blur, 0)) saturate(1.1);
+  background: rgba(255, 255, 255, var(--island-material-alpha, 0));
 }
 
 /*
@@ -300,7 +313,7 @@
 
 .island--expanded {
   --island-motion: var(--island-spring-open);
-  --island-motion-duration: 560ms;
+  --island-motion-duration: calc(560ms * var(--island-anim-scale, 1));
   --island-rim: var(--color-white-a08);
   width: calc(560px * var(--island-expanded-scale));
   height: calc(var(--expanded-island-height, 306px) * var(--island-expanded-scale));

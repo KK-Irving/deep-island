@@ -15,6 +15,9 @@ export const DEFAULT_SETTINGS: IslandSettings = {
   appearanceMode: "classic",
   fontFamily: "system",
   pageButtonStyle: "icon",
+  // The current look and motion: no change for anyone upgrading.
+  islandMaterial: "solid",
+  islandAnimationSpeed: "normal",
   glassIntensity: 72,
   opacity: 100,
   collapsedScale: 1, // Any other scale resamples the island's text and 1px lines.

@@ -2,7 +2,8 @@
 import { clamp } from "../../utils/number.ts";
 import { getColorSetting } from "../../utils/color.ts";
 import { DEFAULT_SETTINGS } from "./settingsDefaults.ts";
-import { normalizeExpandedScale } from "./settingsLimits.ts";
+import { normalizeExpandedScale, oneOf } from "./settingsLimits.ts";
+import { ISLAND_ANIMATION_SPEEDS, ISLAND_MATERIALS } from "./appearanceOptions.ts";
 import type { IslandSettings, LegacyIslandSettings } from "./types";
 
 /** The look that can still be set: style, font, opacity, the two sizes and the three colours. */
@@ -20,6 +21,8 @@ export function normalizeLayoutSettings(settings: LegacyIslandSettings | null | 
     topEdgeLayoutVersion: 1,
     fontFamily: settings?.fontFamily === "pixel" ? "pixel" : "system",
     pageButtonStyle: settings?.pageButtonStyle === "capsule" ? "capsule" : DEFAULT_SETTINGS.pageButtonStyle,
+    islandMaterial: oneOf(ISLAND_MATERIALS, settings?.islandMaterial, DEFAULT_SETTINGS.islandMaterial),
+    islandAnimationSpeed: oneOf(ISLAND_ANIMATION_SPEEDS, settings?.islandAnimationSpeed, DEFAULT_SETTINGS.islandAnimationSpeed),
     appearanceMode:
       settings?.appearanceMode === "classic" ||
       settings?.appearanceMode === "liquidGlass"

@@ -94,7 +94,8 @@ if (!automated) {
       // General has two more for the two island timers the owner asked for (2026-11-11): collapsing
       // the open island and tucking the collapsed one.
       const rowCount = panel.querySelectorAll(".settings-row").length;
-      const maxRows = category === "general" ? 10 : category === "appearance" ? 9 : 8;
+      // Appearance gained the material and animation-speed rows (Lume-style island looks).
+      const maxRows = category === "general" ? 10 : category === "appearance" ? 11 : 8;
       if (category === "general") {
         const timers = [...panel.querySelectorAll<HTMLInputElement>("input[role='spinbutton']")];
         const labels = timers.map((input) => panel.querySelector(`label[for='${CSS.escape(input.id)}']`)?.textContent ?? "");

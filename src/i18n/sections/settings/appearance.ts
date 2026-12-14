@@ -11,6 +11,16 @@ export type SettingsAppearanceText = {
   pageButtons: string;
   capsules: string;
   icons: string;
+  /** Material (surface) choice and its options. */
+  material: string;
+  materialSolid: string;
+  materialFrosted: string;
+  materialAcrylic: string;
+  /** Animation-speed choice and its options. */
+  animationSpeed: string;
+  animationSlow: string;
+  animationNormal: string;
+  animationFast: string;
   /** The island preview at the top of the page: sample content and the two captions. */
   preview: {
     label: string;
@@ -59,6 +69,14 @@ export const zhCN: SettingsAppearanceText = {
   pageButtons: "页面按钮",
   capsules: "胶囊",
   icons: "图标",
+  material: "材质",
+  materialSolid: "纯色",
+  materialFrosted: "磨砂",
+  materialAcrylic: "亚克力",
+  animationSpeed: "动画速度",
+  animationSlow: "慢",
+  animationNormal: "正常",
+  animationFast: "快",
   preview: {
     label: "按当前设置画出的岛屿",
     collapsed: "折叠",
@@ -104,6 +122,14 @@ export const en: SettingsAppearanceText = {
   pageButtons: "Page buttons",
   capsules: "Capsules",
   icons: "Icons",
+  material: "Material",
+  materialSolid: "Solid",
+  materialFrosted: "Frosted",
+  materialAcrylic: "Acrylic",
+  animationSpeed: "Animation speed",
+  animationSlow: "Slow",
+  animationNormal: "Normal",
+  animationFast: "Fast",
   preview: {
     label: "The island with the current settings",
     collapsed: "Collapsed",

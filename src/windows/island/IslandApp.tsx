@@ -192,6 +192,7 @@ export function IslandApp() {
         page={page}
         expandedHeight={expandedIslandHeight}
         appearanceMode={settings.appearanceMode}
+        material={settings.islandMaterial}
         nativeGlassState={nativeGlassState}
         isTucked={isTucked}
         positionLocked={settings.positionLocked}

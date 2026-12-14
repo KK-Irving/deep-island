@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { cornerShapeCss } from "../../features/appearance/cornerShape";
+import { animationSpeedScale, materialBackdropAlpha, materialBlurPx } from "../../features/appearance/appearanceOptions";
 import { hexToRgba } from "../../features/appearance/settings";
 import type { IslandSettings } from "../../features/appearance/types";
 import { inkOn } from "../../utils/color";
@@ -57,5 +58,9 @@ export function getIslandStageStyle(
       glassMaskOpacity,
     ),
     "--todo-background-color": settings.todoBackgroundColor,
+    // Material (surface treatment) and motion speed; solid and normal leave the island unchanged.
+    "--island-material-blur": `${materialBlurPx(settings.islandMaterial)}px`,
+    "--island-material-alpha": materialBackdropAlpha(settings.islandMaterial),
+    "--island-anim-scale": animationSpeedScale(settings.islandAnimationSpeed),
   }) as CSSProperties;
 }

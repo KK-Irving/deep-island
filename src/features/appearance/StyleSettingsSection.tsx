@@ -4,7 +4,7 @@ import { SettingsRow } from "../../components/settings/SettingsRow";
 import { SettingsSliderRow } from "../../components/settings/SettingsSliderRow";
 import { useTranslation } from "../../i18n";
 import { DEFAULT_SETTINGS, LIQUID_GLASS_ENABLED, MAX_EXPANDED_SCALE, MIN_EXPANDED_SCALE } from "./settings";
-import type { AppearanceMode, IslandFont, IslandSettings, PageButtonStyle } from "./types";
+import type { AppearanceMode, IslandAnimationSpeed, IslandFont, IslandMaterial, IslandSettings, PageButtonStyle } from "./types";
 
 const percent = (value: number) => `${Math.round(value)}%`;
 const times = (value: number) => `${value.toFixed(2)}x`;
@@ -83,6 +83,36 @@ export function StyleSettingsSection({
             ]}
             ariaLabel={text.pageButtons}
             onChange={(pageButtonStyle) => onSettingsChange({ ...settings, pageButtonStyle })}
+          />
+        }
+      />
+      <SettingsRow
+        title={text.material}
+        control={
+          <SettingsChoice<IslandMaterial>
+            value={settings.islandMaterial}
+            options={[
+              { value: "solid", label: text.materialSolid },
+              { value: "frosted", label: text.materialFrosted },
+              { value: "acrylic", label: text.materialAcrylic },
+            ]}
+            ariaLabel={text.material}
+            onChange={(islandMaterial) => onSettingsChange({ ...settings, islandMaterial })}
+          />
+        }
+      />
+      <SettingsRow
+        title={text.animationSpeed}
+        control={
+          <SettingsChoice<IslandAnimationSpeed>
+            value={settings.islandAnimationSpeed}
+            options={[
+              { value: "slow", label: text.animationSlow },
+              { value: "normal", label: text.animationNormal },
+              { value: "fast", label: text.animationFast },
+            ]}
+            ariaLabel={text.animationSpeed}
+            onChange={(islandAnimationSpeed) => onSettingsChange({ ...settings, islandAnimationSpeed })}
           />
         }
       />

@@ -3,6 +3,10 @@ export type TranslationTarget = "window" | "island";
 export type AppearanceMode = "classic" | "liquidGlass";
 export type IslandFont = "system" | "pixel";
 export type PageButtonStyle = "capsule" | "icon";
+/** The island's surface treatment: the current solid fill, a frosted blur, or a stronger acrylic blur. */
+export type IslandMaterial = "solid" | "frosted" | "acrylic";
+/** How quick the island's open/close and page motion feels. */
+export type IslandAnimationSpeed = "slow" | "normal" | "fast";
 /** Shape of the island's corners: CSS `corner-shape: squircle`, or a circular arc. */
 export type IslandCornerShape = "squircle" | "round";
 /** Which monitor the island sits on: the primary one, or it follows the pointer or the foreground window there. */
@@ -52,6 +56,10 @@ export type IslandSettings = {
   appearanceMode: AppearanceMode;
   fontFamily: IslandFont;
   pageButtonStyle: PageButtonStyle;
+  /** The island's surface treatment (solid / frosted / acrylic). */
+  islandMaterial: IslandMaterial;
+  /** How quick the island's motion feels (slow / normal / fast). */
+  islandAnimationSpeed: IslandAnimationSpeed;
   glassIntensity: number;
   opacity: number;
   collapsedScale: number;
