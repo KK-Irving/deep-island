@@ -1,6 +1,6 @@
 # 架构总览
 
-本文描述 FocuSD Island 的运行时架构、目标代码结构、从现有文件到目标位置的迁移映射，以及对外契约清单。编码规则见 [AGENTS.md](../../AGENTS.md)、[src/AGENTS.md](../../src/AGENTS.md) 和 [src-tauri/AGENTS.md](../../src-tauri/AGENTS.md)，迁移步骤见 [refactor-plan.md](refactor-plan.md)，插件系统提案见 [plugins.md](plugins.md)。
+本文描述 Deep Island 的运行时架构、目标代码结构、从现有文件到目标位置的迁移映射，以及对外契约清单。编码规则见 [AGENTS.md](../../AGENTS.md)、[src/AGENTS.md](../../src/AGENTS.md) 和 [src-tauri/AGENTS.md](../../src-tauri/AGENTS.md)，迁移步骤见 [refactor-plan.md](refactor-plan.md)。
 
 ## 运行时架构
 
@@ -25,6 +25,14 @@
 Agent 的 DSH 桌面端来源由 `agent_status/dsh_sessions.rs`（只读本地检查点、合并去重、宿主聚焦）、dsh_desktop.rs（官方与社区宿主识别、目录发现）、`dsh_credentials.rs`（受限凭据读取）和 `dsh_usage.rs`（官方余额只读查询与内存缓存）承担；从现有会话命令和聚焦命令接入，余额有独立的 `get_dsh_usage` 命令。前端仍在 `features/agent-status/`，余额展示在 `DshQuotaRing.tsx`，纯逻辑在 `dshUsage.ts`。详见 [DSH 接入说明](../deepseek-harness.md)。
 
 微信摘要开启时，微信提醒服务通过 `win32/caption_close.rs` 将微信关闭按钮的点击转为最小化，通过 `win32/taskbar.rs` 控制最小化窗口的任务栏按钮。
+
+## 桌面组件（融合 Lume 灵动岛功能，React 重写）
+
+岛上的桌面组件按「一功能一页」接入，和其他页面一样走 `windows/island/` 的页面分发与 `features/` 的自包含目录，默认关闭，在「设置 → 桌面组件」开启：
+
+- `features/clock/`、`features/countdown/`、`features/pomodoro/`、`features/calendar/`、`features/performance/`：各含纯逻辑（可单测）、面板组件、必要的 hook。农历用 `lunar-javascript`（MIT），天气在 `features/calendar/api.ts` 直连 Open-Meteo，番茄钟计时状态提升到 `windows/island/useIslandPomodoro.ts` 以跨页续计。
+- 性能组件的数据来自新的只读命令 `get_system_load`（`system/performance.rs`），底层读取在 `win32/system_metrics.rs`（CPU 取 `GetSystemTimes` 的采样差值、内存 `GlobalMemoryStatusEx`、电量 `GetSystemPowerStatus`，是该模块唯一的新 `unsafe`）。不含 GPU。
+- 这些组件参考自 Lume Desktop（AGPL-3.0），用本项目技术栈重写，未复制其源码；详见根目录 README 的致谢。
 
 ## 目标结构
 

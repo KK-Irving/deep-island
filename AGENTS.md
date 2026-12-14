@@ -10,7 +10,9 @@
 
 ## 项目概览
 
-Deep Island（fork 自 flyl1u/fly-island）是 Windows 优先的桌面效率工具，以透明、无边框、始终置顶的 Tauri 悬浮岛形式运行。主要功能：待办、每日笔记与归档，外观设置与预设，媒体控制，剪贴板历史，快捷翻译，QQ 通知、QQ 邮箱和微信提醒，AI 代理状态，以及自动更新。
+Deep Island 是 Windows 优先的桌面效率工具，以透明、无边框、始终置顶的 Tauri 悬浮岛形式运行。主要功能：待办、每日笔记与归档，外观设置与预设，媒体控制，剪贴板历史，快捷翻译，QQ 通知、QQ 邮箱和微信提醒，AI 代理状态，桌面组件（时钟、日历 / 农历 / 天气、倒数日、番茄钟、性能），以及自动更新。
+
+本项目 fork 自 [flyl1u/fly-island](https://github.com/flyl1u/fly-island)（GPL-3.0），岛本体与上述大部分功能来自上游；桌面组件参考 [Lume Desktop](https://github.com/HloongDev/Lumedesktop)（AGPL-3.0）的功能与交互，用本项目的 React 技术栈重写，未复制其源码（因此不受 Lume 的 AGPL 与商标条款约束）。致谢见根目录 [README.md](README.md)，换牌差异见 [FORK-NOTES.md](FORK-NOTES.md)。
 
 应用有三个窗口，前端通过同一入口的 `?window=` 参数分发：
 

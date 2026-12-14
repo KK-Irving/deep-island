@@ -7,9 +7,11 @@
 
 实现基于 Tauri 2 的 `tauri-plugin-updater`，所有更新包都用 minisign 签名，App 内置公钥校验，签名不符的包不会被安装。
 
+> 说明：Deep Island fork 自 fly-island，更新端点默认置空、不发布更新。下文发布流程里的签名密钥文件名（`fly-island.key`）、本机配置路径（`~/.tauri/fly-island/release.json`）、环境变量 `FOCUSD_SIGNING_CONFIG`，以及 `make-latest-json.mjs` 里的 `flyl1u/fly-island` 仓库，都沿用上游脚本未改名的默认值——与当前 `scripts/` 保持一致。要为自己的分支启用更新通道时，把它们换成你自己的仓库、路径与密钥，并同步改 `scripts/` 中的相应常量。
+
 ## 更新通道
 
-设置里**没有通道选项**（2026-11-11 用户要求去掉「测试版」）：小岛只检查稳定版。3.0.2 及更早的「关于」页有「稳定版 / 测试版」下拉，存在 `focusd-island-update-channel`；现在不再读这个 key，以前选过测试版的用户（包括正在用 beta 版本的）也按稳定版检查，等稳定版高于当前版本时收到更新。原生命令 `updater_check` 仍接受 `channel` 参数，前端固定传 `"stable"`。
+设置里**没有通道选项**（2026-11-11 用户要求去掉「测试版」）：小岛只检查稳定版。3.0.2 及更早的「关于」页有「稳定版 / 测试版」下拉，存在 `deep-island-update-channel`；现在不再读这个 key，以前选过测试版的用户（包括正在用 beta 版本的）也按稳定版检查，等稳定版高于当前版本时收到更新。原生命令 `updater_check` 仍接受 `channel` 参数，前端固定传 `"stable"`。
 
 下面是两个通道本身，旧客户端仍在使用：
 
