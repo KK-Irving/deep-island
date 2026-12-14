@@ -101,6 +101,14 @@
 - 待办设置（2026-11-12）：现有 `focusd-island-settings` 对象增加 `todoTimerEnabled`（boolean，默认 false，仅接受 boolean）、`todoReorderVersion`（固定 1）；`enableTodoReorder` 默认 true。缺少版本标记的旧数据一律开启拖拽，有 `todoReorderVersion: 1` 时才尊重布尔值。没有新增 key 或修改待办数据格式；关闭计时器删除本轮 `focusd-island-todo-timer`，保留进行中 ID 和各项时长。
 - 待办各项时长（2026-11-12）：新增 `focusd-island-todo-durations`（`{ [todoId]: 分钟 }`），取代所有待办共用的 `focusd-island-todo-duration`。不迁移旧值：用户明确要求每项待办独立，新待办都从 15 分钟起；旧 key 留在原处不读取。直接点“开始”不再启动倒计时，只有怀表设置里的开始才计时。
 
+- 桌面组件（2026-12-14，融合 Lume 灵动岛功能，用 React 重写，未引用 Lume 源码）：现有 `deep-island-settings` 对象新增字段，均默认关闭/空，缺失或类型无效时按默认读取，不改变升级前行为，也没有新增 localStorage key。
+  - 时钟：`clockEnabled`（boolean）、`clockStyle`（`simple`/`progress`/`digital`/`date`/`flip`/`pixel`，默认 `simple`）。
+  - 倒数日：`countdownEnabled`（boolean）、`countdownDate`（`YYYY-MM-DD`，非法日期读成空）、`countdownTitle`（≤80 字符）、`countdownReminder`（boolean）。
+  - 番茄钟：`focusEnabled`（boolean）、`focusDefaultMinutes`（15/25/30/45/50 之一，默认 25）。
+  - 日历与天气：`calendarEnabled`（boolean）、`weatherLocationName`（字符串，≤80）、`weatherLatitude` / `weatherLongitude`（数值，范围外或无名时清空为 0）。农历/节气/节日用 MIT 库 `lunar-javascript`（随 `package.json` 依赖引入，非 Lume 代码）；天气用 Open-Meteo 免费接口（geocoding + forecast，无需 key，浏览器直连），外部 JSON 按 `unknown` 校验。
+  - 性能：`performanceEnabled`（boolean）。新增只读命令 `get_system_load()` 返回 `{ cpuPercent, memoryPercent, memoryUsedBytes, memoryTotalBytes, batteryPercent, onAcPower }`（CPU 为相邻两次采样的差值，首次为 0；无电池时 `batteryPercent` 为 null）。自有 Rust 命令，不新增 Tauri 插件/核心权限；底层在 `win32/system_metrics.rs`。不含 GPU。
+  - `pageOrder` 新增可选项 `clock` / `countdown` / `focus` / `calendar` / `performance`，默认顺序把它们接在 `translation` 之后；旧数据缺它们时按规则补在末尾，旧版本读到会当未知项丢掉。外观新增 `islandMaterial`（`solid`/`frosted`/`acrylic`，默认 `solid`）、`islandAnimationSpeed`（`slow`/`normal`/`fast`，默认 `normal`），属于 `APPEARANCE_SETTING_KEYS`。行为新增 `revealOnPlayback`（boolean，默认关：开始播放或切歌时贴边岛滑出）。
+
 总览见 [overview.md](overview.md)。
 # 网易云精准进度插件
 

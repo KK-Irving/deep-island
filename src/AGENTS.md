@@ -20,6 +20,11 @@ src/
 │   ├── agent-status/        # AI 代理状态；sounds/ 为 Agent 音效：内置音效播放、设置 → 声音页、导入音效包
 │   ├── appearance/          # 外观设置、布局编辑器、预设；岛屿设置（deep-island-settings）的范围在 settingsLimits.ts、首次启动值在 settingsDefaults.ts、读取按领域在 normalizeLayout / Agent / BehaviorSettings.ts，新设置加在这几个文件里，settings.ts 只做入口
 │   ├── translation/         # 快捷翻译：服务与模型设置、凭据、快捷键的类型化封装，请求与自动翻译 hook，岛内翻译页
+│   ├── clock/               # 时钟组件：六种表盘的纯格式化(clockFormat)、tick hook、岛内时钟页
+│   ├── countdown/           # 倒数日组件：整天数纯计算(countdownMath)、岛内倒数日页
+│   ├── pomodoro/            # 番茄钟组件：纯计时逻辑(pomodoroTimer，基于时间戳可跨页续计)、controller hook、岛内专注页
+│   ├── calendar/            # 日历组件：月历纯布局(calendarGrid)、农历封装(lunarInfo→lunar-javascript)、天气(api→Open-Meteo，weatherCodes/useWeather)、岛内日历页与天气地区设置
+│   ├── performance/         # 性能组件：get_system_load 的类型化封装(api)、字节格式化(formatBytes)、轮询 hook、岛内 CPU/内存/电量页
 │   └── updater/             # 自动更新
 ├── components/              # 与领域无关的通用 UI（controls/ 开关、数字输入、下拉等控件，插件页和岛上还在用；settings/ 设置窗口的分组列表：组、行、开关行、滑块行、数字行、颜色、输入框、分段选择、下拉、文字链接，设置页都用它；markdown/ 把外部 Markdown 渲染成元素，不插入 HTML）
 ├── lib/                     # 有副作用的通用基础设施，例如 localStorage 安全读写
