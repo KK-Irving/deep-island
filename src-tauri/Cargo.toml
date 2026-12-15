@@ -1,6 +1,6 @@
 [package]
 name = "deep-island"
-version = "1.0.12"
+version = "1.0.13"
 description = "A compact floating island shell for Windows."
 authors = ["you"]
 edition = "2021"
