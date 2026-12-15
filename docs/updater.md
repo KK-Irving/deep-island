@@ -7,7 +7,9 @@
 
 实现基于 Tauri 2 的 `tauri-plugin-updater`，所有更新包都用 minisign 签名，App 内置公钥校验，签名不符的包不会被安装。
 
-> 说明：Deep Island fork 自 fly-island，更新端点默认置空、不发布更新。下文发布流程里的签名密钥文件名（`fly-island.key`）、本机配置路径（`~/.tauri/fly-island/release.json`）、环境变量 `FOCUSD_SIGNING_CONFIG`，以及 `make-latest-json.mjs` 里的 `flyl1u/fly-island` 仓库，都沿用上游脚本未改名的默认值——与当前 `scripts/` 保持一致。要为自己的分支启用更新通道时，把它们换成你自己的仓库、路径与密钥，并同步改 `scripts/` 中的相应常量。
+> 说明：Deep Island 更新端点默认置空、不发布更新。发布脚本（`release.mjs` / `make-latest-json.mjs`）的 `REPO` 已指向本仓库 `KK-Irving/deep-island`。下文发布流程里的签名密钥文件名（`fly-island.key`）、本机配置路径（`~/.tauri/fly-island/release.json`）、环境变量 `FOCUSD_SIGNING_CONFIG` 仍沿用上游脚本未改名的本机命名——只是你机器上的本地文件名，可按需改名并同步改 `scripts/release-signing.mjs`。
+>
+> 另外：本仓库还有一个更简单的发布方式——推送 `vX.Y.Z` 标签会触发 `.github/workflows/release.yml`，在 GitHub 上自动构建并发布带安装包的 Release（无需签名密钥，因为更新器是关的）。`pnpm release` 是另一套「带签名、供应用内更新」的流程，二者可按需选用。
 
 ## 更新通道
 

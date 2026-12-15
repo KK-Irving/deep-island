@@ -1,0 +1,68 @@
+name: Release
+
+# Push a version tag (e.g. v1.0.13) to build the Windows installers and publish a GitHub Release
+# with them attached. The in-app updater stays disabled (tauri.conf.json → endpoints: []), so no
+# signing keys are required; this workflow only produces and attaches the NSIS .exe and MSI.
+on:
+  push:
+    tags:
+      - "v*"
+
+# One release run per tag; never cancel a tag build midway.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+
+      # Same version as rust-toolchain.toml and ci.yml; change them together.
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Fails early if the pushed tag does not match the version in the manifests, so a release is
+      # never cut from mismatched version fields.
+      - name: Check tag matches version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          $pkg = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($tag -ne $pkg) {
+            Write-Error "Tag $tag does not match package.json version $pkg"
+            exit 1
+          }
+
+      - name: Build and publish the release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: Deep Island ${{ github.ref_name }}
+          releaseBody: "Windows installers are attached below. See the changelog in the app's About page."
+          releaseDraft: false
+          # A tag like v1.0.13-beta.1 is published as a pre-release.
+          prerelease: ${{ contains(github.ref_name, '-') }}
