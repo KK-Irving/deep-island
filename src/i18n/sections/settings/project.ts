@@ -15,13 +15,6 @@ export type SettingsProjectText = {
   starHint: string;
   /** The sidebar link to the author's site, under About. */
   author: string;
-  /** The row that opens the author's two payment codes in place. */
-  support: string;
-  supportHint: string;
-  supportWechat: string;
-  supportAlipay: string;
-  supportCodeAlt: (app: string) => string;
-  supportThanks: string;
   openFailed: string;
   /** The todo the island adds when a new version is found, and its button. */
   update: {
@@ -47,12 +40,6 @@ export const zhCN: SettingsProjectText = {
   star: "觉得小岛还不错？",
   starHint: "去 GitHub 给小岛一颗 Star",
   author: "关于作者",
-  support: "打赏作者",
-  supportHint: "觉得好用的话，请作者喝杯咖啡",
-  supportWechat: "微信",
-  supportAlipay: "支付宝",
-  supportCodeAlt: (app) => `${app}收款码`,
-  supportThanks: "用手机扫一扫，金额随意，谢谢你的支持！",
   openFailed: "暂时没能打开浏览器，请再试一次。",
   update: {
     downloadingUnknown: "正在下载…",
@@ -77,12 +64,6 @@ export const en: SettingsProjectText = {
   star: "Enjoying your little island?",
   starHint: "Give it a Star on GitHub",
   author: "About the author",
-  support: "Support the author",
-  supportHint: "Buy the author a coffee if you like it",
-  supportWechat: "WeChat Pay",
-  supportAlipay: "Alipay",
-  supportCodeAlt: (app) => `${app} payment code`,
-  supportThanks: "Scan with your phone. Any amount helps — thank you!",
   openFailed: "Couldn't open your browser. Please try again.",
   update: {
     downloadingUnknown: "Downloading…",

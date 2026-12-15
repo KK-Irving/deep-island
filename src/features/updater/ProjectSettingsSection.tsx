@@ -4,7 +4,6 @@ import { SettingsGroup } from "../../components/settings/SettingsGroup";
 import { useTranslation } from "../../i18n";
 import markUrl from "../../../src-tauri/icons/mark.svg";
 import { ProjectLink } from "./ProjectLink";
-import { SupportAuthor } from "./SupportAuthor";
 import { PROJECT_REPO_URL } from "./projectLinks";
 import { getUpdateState, subscribeToUpdate } from "./updaterController";
 import "./ProjectSettingsSection.css";
@@ -31,9 +30,9 @@ export function ProjectIdentitySection() {
 }
 
 /**
- * Settings → About → one group: starring the project and tipping the author. Updates come by
- * themselves (checked at startup, offered in the todo list), past versions are in the changelog
- * below, and the author's site is a link in the sidebar, under About.
+ * Settings → About → one group: starring the project. Updates come by themselves (checked at
+ * startup, offered in the todo list), past versions are in the changelog below, and the project
+ * link is in the sidebar, under About.
  */
 export function ProjectLinksSection() {
   const text = useTranslation().settings.project;
@@ -47,7 +46,6 @@ export function ProjectLinksSection() {
         hint={text.starHint}
         icon={<Star className="project-link__icon" size={18} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />}
       />
-      <SupportAuthor />
     </SettingsGroup>
   );
 }
